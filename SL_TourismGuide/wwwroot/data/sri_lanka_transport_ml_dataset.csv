@@ -1,0 +1,21 @@
+From,To,DistanceKm,TrafficLevel,TicketCostLevel,BestMode,EstTimeMin
+Colombo,Kandy,115,4,3,Train,160
+Colombo,Galle,120,3,2,Bus,150
+Colombo,Matara,160,4,2,Train,210
+Colombo,Anuradhapura,205,4,3,Train,240
+Colombo,Jaffna,400,5,4,Train,480
+Kandy,Ella,135,5,3,Train,210
+Kandy,Nuwara Eliya,75,4,2,Bus,150
+Galle,Matara,45,2,1,Bus,70
+Galle,Colombo,120,3,2,Bus,150
+Ella,Nuwara Eliya,60,3,2,Bus,120
+Anuradhapura,Jaffna,200,4,3,Train,250
+Colombo,Badulla,290,5,3,Train,420
+Colombo,Trincomalee,265,4,3,Bus,360
+Kandy,Badulla,145,4,3,Train,230
+Colombo,Hambantota,240,4,3,Bus,320
+Matara,Hambantota,110,3,2,Bus,150
+Colombo,Kurunegala,95,3,2,Bus,120
+Kurunegala,Anuradhapura,140,3,2,Bus,180
+Colombo,Batticaloa,310,5,3,Train,420
+Colombo,Sigiriya,170,4,2,Bus,240

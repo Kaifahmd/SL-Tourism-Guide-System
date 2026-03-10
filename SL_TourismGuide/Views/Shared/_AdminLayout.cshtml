@@ -1,0 +1,542 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin | SL Tourism Guide</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --jungle: #1a3a2a;
+            --moss: #2d5a3d;
+            --fern: #4a7c5f;
+            --sage: #7dab8a;
+            --gold: #c9922a;
+            --amber: #e8b86d;
+            --cream: #f7f0e3;
+            --dusk: #0d2218;
+            --admin-sidebar: 240px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #0f1e16;
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── TOP BAR ───────────────────────────────── */
+        .admin-topbar {
+            height: 64px;
+            background: rgba(13,34,24,0.95);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(125,171,138,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .topbar-logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--gold), var(--amber));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(201,146,42,0.3);
+            flex-shrink: 0;
+        }
+
+        .topbar-brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .topbar-brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--cream);
+        }
+
+        .topbar-brand-sub {
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-top: 2px;
+        }
+
+        /* Breadcrumb / page title in topbar */
+        .topbar-page {
+            font-size: 13px;
+            color: var(--sage);
+            padding-left: 20px;
+            margin-left: 20px;
+            border-left: 1px solid rgba(125,171,138,0.2);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topbar-btn {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .topbar-btn-dash {
+            background: rgba(125,171,138,0.15);
+            border: 1px solid rgba(125,171,138,0.25);
+            color: var(--sage);
+        }
+
+            .topbar-btn-dash:hover {
+                background: rgba(125,171,138,0.25);
+                color: var(--cream);
+            }
+
+        .topbar-btn-logout {
+            background: rgba(239,68,68,0.12);
+            border: 1px solid rgba(239,68,68,0.25);
+            color: #fca5a5;
+        }
+
+            .topbar-btn-logout:hover {
+                background: rgba(239,68,68,0.22);
+                color: #fecaca;
+            }
+
+        /* ── MAIN AREA ─────────────────────────────── */
+        .admin-main {
+            margin-top: 64px;
+            flex: 1;
+            padding: 40px 36px 60px;
+            max-width: 1400px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ── PAGE HEADING ──────────────────────────── */
+        .admin-page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(26px, 4vw, 40px);
+            font-weight: 700;
+            color: var(--cream);
+            margin-bottom: 6px;
+        }
+
+            .admin-page-title em {
+                font-style: italic;
+                color: var(--amber);
+            }
+
+        .admin-page-sub {
+            font-size: 14px;
+            color: var(--sage);
+            margin-bottom: 36px;
+        }
+
+        .admin-divider {
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            border: none;
+            margin: 0 0 36px;
+        }
+
+        /* ── ADMIN CARDS ───────────────────────────── */
+        .admin-card {
+            background: rgba(45,90,61,0.12);
+            border: 1px solid rgba(125,171,138,0.18);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+        }
+
+            .admin-card:hover {
+                border-color: rgba(201,146,42,0.3);
+                box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+                transform: translateY(-4px);
+            }
+
+        /* ── TABLE STYLES ──────────────────────────── */
+        .admin-table-wrap {
+            background: rgba(45,90,61,0.08);
+            border: 1px solid rgba(125,171,138,0.15);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .admin-table thead tr {
+                background: linear-gradient(135deg, var(--moss), var(--jungle));
+                border-bottom: 1px solid rgba(125,171,138,0.2);
+            }
+
+            .admin-table thead th {
+                font-family: 'DM Sans', sans-serif;
+                font-size: 10px;
+                font-weight: 500;
+                letter-spacing: 2.5px;
+                text-transform: uppercase;
+                color: var(--amber);
+                padding: 16px 20px;
+                text-align: left;
+            }
+
+            .admin-table tbody tr {
+                border-bottom: 1px solid rgba(125,171,138,0.1);
+                transition: background 0.2s;
+            }
+
+                .admin-table tbody tr:last-child {
+                    border-bottom: none;
+                }
+
+                .admin-table tbody tr:hover {
+                    background: rgba(45,90,61,0.15);
+                }
+
+            .admin-table tbody td {
+                padding: 14px 20px;
+                font-size: 14px;
+                color: rgba(247,240,227,0.85);
+                vertical-align: middle;
+            }
+
+        /* ── FORM STYLES ───────────────────────────── */
+        .admin-form-card {
+            background: rgba(45,90,61,0.12);
+            border: 1px solid rgba(125,171,138,0.18);
+            border-radius: 20px;
+            overflow: hidden;
+            max-width: 720px;
+        }
+
+        .admin-form-header {
+            background: linear-gradient(135deg, var(--moss), var(--jungle));
+            padding: 22px 28px;
+            border-bottom: 1px solid rgba(125,171,138,0.15);
+        }
+
+            .admin-form-header h3 {
+                font-family: 'Playfair Display', serif;
+                font-size: 20px;
+                font-weight: 700;
+                color: var(--cream);
+                margin: 0;
+            }
+
+        .admin-form-body {
+            padding: 30px 28px;
+        }
+
+        .admin-field {
+            margin-bottom: 22px;
+        }
+
+        .admin-label {
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .admin-input,
+        .admin-select,
+        .admin-textarea {
+            width: 100%;
+            background: rgba(13,34,24,0.55);
+            border: 1px solid rgba(125,171,138,0.25);
+            border-radius: 12px;
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            padding: 12px 16px;
+            outline: none;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .admin-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+            .admin-input::placeholder,
+            .admin-textarea::placeholder {
+                color: var(--sage);
+                opacity: 0.5;
+            }
+
+            .admin-input:focus,
+            .admin-select:focus,
+            .admin-textarea:focus {
+                border-color: var(--fern);
+                box-shadow: 0 0 0 3px rgba(74,124,95,0.2);
+            }
+
+        .admin-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237dab8a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            cursor: pointer;
+        }
+
+            .admin-select option {
+                background: var(--jungle);
+            }
+
+        /* ── BUTTONS ───────────────────────────────── */
+        .btn-nat-primary {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--gold), var(--amber));
+            color: var(--dusk);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 6px 20px rgba(201,146,42,0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .btn-nat-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 30px rgba(201,146,42,0.45);
+                color: var(--dusk);
+            }
+
+        .btn-nat-secondary {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 11px 24px;
+            background: transparent;
+            color: var(--sage);
+            border: 1px solid rgba(125,171,138,0.3);
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .btn-nat-secondary:hover {
+                background: rgba(125,171,138,0.1);
+                border-color: var(--sage);
+                color: var(--cream);
+            }
+
+        .btn-nat-danger {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            padding: 8px 18px;
+            background: rgba(239,68,68,0.1);
+            color: #fca5a5;
+            border: 1px solid rgba(239,68,68,0.25);
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+            .btn-nat-danger:hover {
+                background: rgba(239,68,68,0.2);
+                color: #fecaca;
+            }
+
+        .btn-nat-edit {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            padding: 8px 18px;
+            background: rgba(125,171,138,0.1);
+            color: var(--sage);
+            border: 1px solid rgba(125,171,138,0.2);
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+            .btn-nat-edit:hover {
+                background: rgba(125,171,138,0.2);
+                color: var(--cream);
+            }
+
+        /* ── ALERTS ────────────────────────────────── */
+        .alert-nat-danger {
+            background: rgba(239,68,68,0.1);
+            border: 1px solid rgba(239,68,68,0.25);
+            border-radius: 14px;
+            padding: 14px 20px;
+            color: #fca5a5;
+            font-size: 14px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-nat-success {
+            background: rgba(34,197,94,0.1);
+            border: 1px solid rgba(34,197,94,0.2);
+            border-radius: 14px;
+            padding: 14px 20px;
+            color: #86efac;
+            font-size: 14px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ── BADGE ─────────────────────────────────── */
+        .nat-badge {
+            font-size: 11px;
+            letter-spacing: 1px;
+            padding: 4px 12px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        .nat-badge-green {
+            background: rgba(34,197,94,0.12);
+            border: 1px solid rgba(34,197,94,0.25);
+            color: #86efac;
+        }
+
+        .nat-badge-amber {
+            background: rgba(201,146,42,0.12);
+            border: 1px solid rgba(201,146,42,0.25);
+            color: var(--amber);
+        }
+
+        /* ── RESPONSIVE ────────────────────────────── */
+        @@media (max-width: 768px) {
+            .admin-main
+
+        {
+            padding: 24px 16px 40px;
+        }
+
+        .topbar-page {
+            display: none;
+        }
+
+        .admin-table {
+            font-size: 13px;
+        }
+
+            .admin-table thead th,
+            .admin-table tbody td {
+                padding: 12px 14px;
+            }
+
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── TOP BAR ──────────────────────────────────── -->
+    <div class="admin-topbar">
+        <div class="topbar-left">
+            <div class="topbar-logo">🌿</div>
+            <div class="topbar-brand">
+                <span class="topbar-brand-name">SL Tourism</span>
+                <span class="topbar-brand-sub">Admin Panel</span>
+            </div>
+            <div class="topbar-page">@ViewData["Title"]</div>
+        </div>
+        <div class="topbar-right">
+            <a asp-controller="AdminDashboard" asp-action="Index" class="topbar-btn topbar-btn-dash">
+                🏠 Dashboard
+            </a>
+            <a asp-controller="AdminAccount" asp-action="Logout" class="topbar-btn topbar-btn-logout">
+                🔒 Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- ── PAGE CONTENT ─────────────────────────────── -->
+    <div class="admin-main">
+        @RenderBody()
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

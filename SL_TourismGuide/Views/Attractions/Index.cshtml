@@ -1,0 +1,461 @@
+﻿@model List<SL_TourismGuide.ViewModels.AttractionListItemVM>
+@{
+    ViewData["Title"] = "Attractions";
+}
+
+<style>
+    /* ── PAGE HERO ─────────────────────────────────── */
+    .page-hero {
+        background: linear-gradient(180deg, rgba(13,34,24,0.0) 0%, var(--dusk) 100%),
+                    linear-gradient(135deg, var(--jungle) 0%, var(--dusk) 100%);
+        padding: 80px 0 60px;
+        margin: 0 -12px;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .page-hero::before {
+        content: '🗺️';
+        position: absolute;
+        font-size: 320px;
+        opacity: 0.04;
+        top: -60px;
+        right: -40px;
+        pointer-events: none;
+        line-height: 1;
+    }
+
+    .page-hero-eyebrow {
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 16px;
+        display: block;
+        animation: fadeUp 0.7s ease 0.1s both;
+    }
+
+    .page-hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(38px, 6vw, 72px);
+        font-weight: 900;
+        color: var(--cream);
+        line-height: 1.05;
+        margin-bottom: 18px;
+        animation: fadeUp 0.7s ease 0.25s both;
+    }
+
+    .page-hero-title em {
+        font-style: italic;
+        color: var(--amber);
+    }
+
+    .page-hero-sub {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 20px;
+        color: var(--sage);
+        font-weight: 300;
+        animation: fadeUp 0.7s ease 0.4s both;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    @@keyframes fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── FILTER BAR ─────────────────────────────────── */
+    .filter-bar {
+        background: rgba(45,90,61,0.15);
+        border: 1px solid rgba(125,171,138,0.2);
+        border-radius: 18px;
+        padding: 24px 28px;
+        margin: -28px auto 50px;
+        max-width: 860px;
+        position: relative;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        animation: fadeUp 0.7s ease 0.5s both;
+    }
+
+    .filter-bar form {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .filter-input-wrap {
+        flex: 1;
+        min-width: 200px;
+        position: relative;
+    }
+
+    .filter-input-wrap .fi-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 15px;
+        pointer-events: none;
+        opacity: 0.5;
+    }
+
+    .filter-input {
+        width: 100%;
+        background: rgba(13,34,24,0.5);
+        border: 1px solid rgba(125,171,138,0.25);
+        border-radius: 50px;
+        color: var(--cream);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        padding: 11px 18px 11px 40px;
+        outline: none;
+        transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .filter-input::placeholder { color: var(--sage); opacity: 0.6; }
+
+    .filter-input:focus {
+        border-color: var(--fern);
+        box-shadow: 0 0 0 3px rgba(74,124,95,0.2);
+    }
+
+    .filter-select {
+        background: rgba(13,34,24,0.5);
+        border: 1px solid rgba(125,171,138,0.25);
+        border-radius: 50px;
+        color: var(--cream);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        padding: 11px 20px;
+        outline: none;
+        cursor: pointer;
+        min-width: 170px;
+        transition: border-color 0.25s;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237dab8a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        padding-right: 40px;
+    }
+
+    .filter-select:focus { border-color: var(--fern); }
+    .filter-select option { background: var(--jungle); color: var(--cream); }
+
+    .filter-btn {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 11px 30px;
+        background: linear-gradient(135deg, var(--gold), var(--amber));
+        color: var(--dusk);
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        box-shadow: 0 6px 20px rgba(201,146,42,0.3);
+        white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(201,146,42,0.45);
+    }
+
+    /* ── RESULTS META ───────────────────────────────── */
+    .results-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 28px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .results-count {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 20px;
+        font-weight: 300;
+        color: var(--sage);
+    }
+
+    .results-count strong {
+        font-family: 'Playfair Display', serif;
+        color: var(--amber);
+        font-weight: 700;
+    }
+
+    .accent-divider {
+        width: 40px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+        border: none;
+        margin: 0 0 40px;
+    }
+
+    /* ── ATTRACTION GRID ────────────────────────────── */
+    .attractions-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        margin-bottom: 80px;
+    }
+
+    .attr-card {
+        background: rgba(45,90,61,0.12);
+        border: 1px solid rgba(125,171,138,0.18);
+        border-radius: 20px;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        cursor: pointer;
+    }
+
+    .attr-card.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .attr-card:hover {
+        box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+        border-color: rgba(201,146,42,0.35);
+        transform: translateY(-6px) !important;
+    }
+
+    /* Image area */
+    .attr-img-wrap {
+        position: relative;
+        height: 220px;
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--moss), var(--jungle));
+        flex-shrink: 0;
+    }
+
+    .attr-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .attr-card:hover .attr-img-wrap img {
+        transform: scale(1.06);
+    }
+
+    .attr-img-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 64px;
+        opacity: 0.4;
+        background: linear-gradient(135deg, var(--moss), var(--jungle));
+    }
+
+    /* Category badge */
+    .attr-badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: rgba(13,34,24,0.75);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(125,171,138,0.3);
+        color: var(--sage);
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 5px 12px;
+        border-radius: 50px;
+    }
+
+    /* Overlay gradient on image */
+    .attr-img-wrap::after {
+        content: '';
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 60px;
+        background: linear-gradient(0deg, rgba(13,34,24,0.7), transparent);
+        pointer-events: none;
+    }
+
+    /* Card body */
+    .attr-body {
+        padding: 24px 26px 28px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .attr-district {
+        font-size: 11px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .attr-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--cream);
+        line-height: 1.25;
+        margin-bottom: 18px;
+    }
+
+    .attr-cta {
+        margin-top: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--sage);
+        transition: color 0.25s ease, gap 0.25s ease;
+    }
+
+    .attr-card:hover .attr-cta {
+        color: var(--amber);
+        gap: 12px;
+    }
+
+    /* Empty state */
+    .empty-state {
+        text-align: center;
+        padding: 100px 40px;
+        color: var(--sage);
+        grid-column: 1 / -1;
+    }
+
+    .empty-icon { font-size: 64px; margin-bottom: 20px; display: block; opacity: 0.5; }
+
+    .empty-state h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 28px;
+        color: var(--cream);
+        margin-bottom: 10px;
+    }
+
+    .empty-state p { font-size: 16px; }
+
+    /* Responsive */
+    @@media (max-width: 900px) {
+        .attractions-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .filter-bar { margin: -20px 20px 40px; }
+    }
+
+    @@media (max-width: 580px) {
+        .attractions-grid { grid-template-columns: 1fr; }
+        .filter-bar { margin: -10px 12px 32px; }
+        .filter-bar form { flex-direction: column; }
+        .filter-input-wrap, .filter-select, .filter-btn { width: 100%; }
+    }
+</style>
+
+<!-- ── PAGE HERO ─────────────────────────────────── -->
+<div class="page-hero">
+    <span class="page-hero-eyebrow">✦ Explore Sri Lanka</span>
+    <h1 class="page-hero-title">Tourist <em>Attractions</em></h1>
+    <p class="page-hero-sub">From ancient kingdoms to pristine beaches — discover what makes the island unforgettable</p>
+</div>
+
+<!-- ── FILTER BAR ────────────────────────────────── -->
+<div class="filter-bar">
+    <form method="get">
+        <div class="filter-input-wrap">
+            <span class="fi-icon">🔍</span>
+            <input name="search" class="filter-input" placeholder="Search attractions…"
+                   value="@Context.Request.Query["search"]" />
+        </div>
+        <select name="district" class="filter-select">
+            <option value="">📍 All Districts</option>
+            @foreach (var d in ViewBag.Districts)
+            {
+                <option value="@d" @@(Context.Request.Query["district"] == d.ToString() ? "selected" : "")>@d</option>
+            }
+        </select>
+        <button type="submit" class="filter-btn">Filter</button>
+    </form>
+</div>
+
+<!-- ── RESULTS AREA ──────────────────────────────── -->
+<div style="max-width:1200px; margin:0 auto; padding:0 12px;">
+    <div class="results-meta">
+        <div class="results-count">
+            <strong>@Model.Count</strong> attraction@(Model.Count == 1 ? "" : "s") found
+        </div>
+    </div>
+    <hr class="accent-divider" />
+
+    <div class="attractions-grid" id="attractionsGrid">
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <span class="empty-icon">🌿</span>
+                <h3>No attractions found</h3>
+                <p>Try adjusting your search or district filter.</p>
+            </div>
+        }
+        else
+        {
+            @foreach (var a in Model)
+            {
+                <a class="attr-card" href="/Attractions/Details/@a.Id">
+                    <div class="attr-img-wrap">
+                        @if (!string.IsNullOrEmpty(a.ImagePath))
+                        {
+                            <img src="@a.ImagePath" alt="@a.Title" loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="attr-img-placeholder">🏝️</div>
+                        }
+                        @if (!string.IsNullOrEmpty(a.District))
+                        {
+                            <span class="attr-badge">@a.District</span>
+                        }
+                    </div>
+                    <div class="attr-body">
+                        <div class="attr-district">
+                            <span>📍</span> @a.District
+                        </div>
+                        <div class="attr-title">@a.Title</div>
+                        <span class="attr-cta">View Details →</span>
+                    </div>
+                </a>
+            }
+        }
+    </div>
+</div>
+
+<script>
+    // Staggered card reveal
+    const cards = document.querySelectorAll('.attr-card');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const i = Array.from(cards).indexOf(entry.target);
+                setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+    cards.forEach(c => observer.observe(c));
+</script>

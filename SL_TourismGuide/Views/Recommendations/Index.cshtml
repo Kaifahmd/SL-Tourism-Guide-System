@@ -1,0 +1,607 @@
+﻿@model SL_TourismGuide.ViewModels.RecommendationInputVM
+@{
+    ViewData["Title"] = "Smart Recommendations";
+}
+
+<style>
+    /* ── PAGE HERO ─────────────────────────────────── */
+    .page-hero {
+        background: linear-gradient(135deg, var(--jungle) 0%, var(--dusk) 100%);
+        padding: 80px 0 70px;
+        margin: 0 -12px;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+    }
+
+        .page-hero::before {
+            content: '✨';
+            position: absolute;
+            font-size: 280px;
+            opacity: 0.04;
+            top: -30px;
+            right: 0;
+            pointer-events: none;
+            line-height: 1;
+        }
+
+        .page-hero::after {
+            content: '🧠';
+            position: absolute;
+            font-size: 160px;
+            opacity: 0.03;
+            bottom: -20px;
+            left: 60px;
+            pointer-events: none;
+        }
+
+    .page-hero-eyebrow {
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 16px;
+        display: block;
+        animation: fadeUp 0.7s ease 0.1s both;
+    }
+
+    .page-hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(36px, 5.5vw, 68px);
+        font-weight: 900;
+        color: var(--cream);
+        line-height: 1.05;
+        margin-bottom: 18px;
+        animation: fadeUp 0.7s ease 0.25s both;
+    }
+
+        .page-hero-title em {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+    .page-hero-sub {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 20px;
+        color: var(--sage);
+        font-weight: 300;
+        animation: fadeUp 0.7s ease 0.4s both;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    @@keyframes fadeUp {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    /* ── FORM CARD ──────────────────────────────────── */
+    .rec-wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 56px 20px 80px;
+    }
+
+    .rec-form-card {
+        background: rgba(45,90,61,0.12);
+        border: 1px solid rgba(125,171,138,0.2);
+        border-radius: 24px;
+        overflow: hidden;
+        animation: fadeUp 0.7s ease 0.5s both;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+
+    .form-card-header {
+        background: linear-gradient(135deg, var(--moss), var(--jungle));
+        padding: 28px 36px;
+        border-bottom: 1px solid rgba(125,171,138,0.15);
+    }
+
+        .form-card-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--cream);
+            margin: 0 0 6px;
+        }
+
+        .form-card-header p {
+            font-size: 14px;
+            color: var(--sage);
+            margin: 0;
+        }
+
+    .form-card-body {
+        padding: 36px;
+    }
+
+    /* ── FIELD GROUPS ───────────────────────────────── */
+    .form-fields-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        margin-bottom: 36px;
+    }
+
+    .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .field-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--amber);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .field-label-icon {
+        font-size: 14px;
+    }
+
+    .nat-select {
+        background: rgba(13,34,24,0.55);
+        border: 1px solid rgba(125,171,138,0.25);
+        border-radius: 14px;
+        color: var(--cream);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        padding: 13px 40px 13px 18px;
+        outline: none;
+        cursor: pointer;
+        width: 100%;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237dab8a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+        .nat-select:focus {
+            border-color: var(--fern);
+            box-shadow: 0 0 0 3px rgba(74,124,95,0.2);
+        }
+
+        .nat-select option {
+            background: var(--jungle);
+            color: var(--cream);
+        }
+
+    /* ── STYLE PICKER (visual toggle) ─────────────── */
+    .style-picker {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        grid-column: 1 / -1;
+    }
+
+    .style-option {
+        position: relative;
+        cursor: pointer;
+    }
+
+        .style-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+    .style-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 16px 12px;
+        background: rgba(13,34,24,0.45);
+        border: 1.5px solid rgba(125,171,138,0.2);
+        border-radius: 14px;
+        transition: border-color 0.25s, background 0.25s, transform 0.2s;
+        user-select: none;
+    }
+
+        .style-tile:hover {
+            background: rgba(45,90,61,0.25);
+            transform: translateY(-2px);
+        }
+
+    .style-option input:checked + .style-tile {
+        border-color: var(--gold);
+        background: rgba(201,146,42,0.1);
+        box-shadow: 0 0 0 2px rgba(201,146,42,0.2);
+    }
+
+    .style-icon {
+        font-size: 28px;
+        line-height: 1;
+    }
+
+    .style-name {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--sage);
+        font-weight: 500;
+        text-align: center;
+    }
+
+    .style-option input:checked + .style-tile .style-name {
+        color: var(--amber);
+    }
+
+    /* Budget picker */
+    .budget-picker {
+        display: flex;
+        gap: 10px;
+        grid-column: 1 / -1;
+    }
+
+    .budget-option {
+        position: relative;
+        flex: 1;
+        cursor: pointer;
+    }
+
+        .budget-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+    .budget-tile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 18px;
+        background: rgba(13,34,24,0.45);
+        border: 1.5px solid rgba(125,171,138,0.2);
+        border-radius: 50px;
+        transition: border-color 0.25s, background 0.25s;
+        user-select: none;
+    }
+
+        .budget-tile:hover {
+            background: rgba(45,90,61,0.25);
+        }
+
+    .budget-option input:checked + .budget-tile {
+        border-color: var(--gold);
+        background: rgba(201,146,42,0.1);
+    }
+
+    .budget-icon {
+        font-size: 18px;
+    }
+
+    .budget-name {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--sage);
+        letter-spacing: 1px;
+    }
+
+    .budget-option input:checked + .budget-tile .budget-name {
+        color: var(--amber);
+    }
+
+    /* Divider */
+    .form-divider {
+        height: 1px;
+        background: rgba(125,171,138,0.15);
+        margin: 28px 0;
+    }
+
+    /* ── SUBMIT ─────────────────────────────────────── */
+    .submit-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .submit-hint {
+        font-size: 13px;
+        color: var(--sage);
+        font-style: italic;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 16px;
+    }
+
+    .submit-btn {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 16px 44px;
+        background: linear-gradient(135deg, var(--gold), var(--amber));
+        color: var(--dusk);
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: transform 0.25s, box-shadow 0.25s;
+        box-shadow: 0 8px 28px rgba(201,146,42,0.35);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(201,146,42,0.5);
+        }
+
+    /* ── HOW IT WORKS ───────────────────────────────── */
+    .how-section {
+        margin-top: 60px;
+        text-align: center;
+    }
+
+    .how-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--cream);
+        margin-bottom: 10px;
+    }
+
+    .how-sub {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 18px;
+        color: var(--sage);
+        font-weight: 300;
+        margin-bottom: 36px;
+    }
+
+    .how-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .how-card {
+        background: rgba(45,90,61,0.1);
+        border: 1px solid rgba(125,171,138,0.15);
+        border-radius: 18px;
+        padding: 30px 24px;
+        animation: fadeUp 0.6s ease both;
+    }
+
+    .how-num {
+        font-family: 'Playfair Display', serif;
+        font-size: 48px;
+        font-weight: 900;
+        color: rgba(201,146,42,0.2);
+        line-height: 1;
+        margin-bottom: 12px;
+    }
+
+    .how-icon {
+        font-size: 28px;
+        margin-bottom: 12px;
+        display: block;
+    }
+
+    .how-card-title {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--cream);
+        margin-bottom: 8px;
+    }
+
+    .how-card-desc {
+        font-size: 13px;
+        color: var(--sage);
+        line-height: 1.6;
+    }
+
+    @@media (max-width: 700px) {
+        .form-fields-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .style-picker {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .budget-picker {
+            flex-wrap: wrap;
+        }
+
+        .how-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .form-card-body {
+            padding: 24px 20px;
+        }
+
+        .submit-row {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>
+
+<!-- ── HERO ──────────────────────────────────────── -->
+<div class="page-hero">
+    <span class="page-hero-eyebrow">✦ Powered by AI Scoring</span>
+    <h1 class="page-hero-title">Smart <em>Recommendations</em></h1>
+    <p class="page-hero-sub">Tell us your travel style and we'll match you to the perfect Sri Lankan experiences</p>
+</div>
+
+<!-- ── FORM ──────────────────────────────────────── -->
+<div class="rec-wrap">
+    <div class="rec-form-card">
+        <div class="form-card-header">
+            <h3>Personalise Your Recommendations</h3>
+            <p>Fill in your preferences below — all fields are optional except Budget and Travel Style</p>
+        </div>
+        <div class="form-card-body">
+            <form method="post" action="/Recommendations/Results">
+
+                <div class="form-fields-grid">
+
+                    <!-- District -->
+                    <div class="field-group">
+                        <div class="field-label"><span class="field-label-icon">📍</span> District</div>
+                        <select class="nat-select" asp-for="District">
+                            <option value="">Any District</option>
+                            @foreach (var d in ViewBag.Districts)
+                            {
+                                <option value="@d">@d</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="field-group">
+                        <div class="field-label"><span class="field-label-icon">🏷️</span> Category</div>
+                        <select class="nat-select" asp-for="Category">
+                            <option value="">Any Category</option>
+                            @foreach (var c in ViewBag.Categories)
+                            {
+                                <option value="@c">@c</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Budget -->
+                    <div class="field-group" style="grid-column:1/-1">
+                        <div class="field-label"><span class="field-label-icon">💰</span> Budget</div>
+                        <div class="budget-picker">
+                            <label class="budget-option">
+                                <input type="radio" asp-for="Budget" value="Low" checked />
+                                <div class="budget-tile">
+                                    <span class="budget-icon">🌿</span>
+                                    <span class="budget-name">Low</span>
+                                </div>
+                            </label>
+                            <label class="budget-option">
+                                <input type="radio" asp-for="Budget" value="Medium" />
+                                <div class="budget-tile">
+                                    <span class="budget-icon">🌴</span>
+                                    <span class="budget-name">Medium</span>
+                                </div>
+                            </label>
+                            <label class="budget-option">
+                                <input type="radio" asp-for="Budget" value="High" />
+                                <div class="budget-tile">
+                                    <span class="budget-icon">🏆</span>
+                                    <span class="budget-name">High</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Travel Style -->
+                    <div class="field-group" style="grid-column:1/-1">
+                        <div class="field-label"><span class="field-label-icon">🧭</span> Travel Style</div>
+                        <div class="style-picker">
+                            <label class="style-option">
+                                <input type="radio" asp-for="TravelStyle" value="Relax" checked />
+                                <div class="style-tile">
+                                    <span class="style-icon">🏖️</span>
+                                    <span class="style-name">Relax</span>
+                                </div>
+                            </label>
+                            <label class="style-option">
+                                <input type="radio" asp-for="TravelStyle" value="Adventure" />
+                                <div class="style-tile">
+                                    <span class="style-icon">🧗</span>
+                                    <span class="style-name">Adventure</span>
+                                </div>
+                            </label>
+                            <label class="style-option">
+                                <input type="radio" asp-for="TravelStyle" value="Culture" />
+                                <div class="style-tile">
+                                    <span class="style-icon">🏛️</span>
+                                    <span class="style-name">Culture</span>
+                                </div>
+                            </label>
+                            <label class="style-option">
+                                <input type="radio" asp-for="TravelStyle" value="Family" />
+                                <div class="style-tile">
+                                    <span class="style-icon">👨‍👩‍👧</span>
+                                    <span class="style-name">Family</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="form-divider"></div>
+
+                <div class="submit-row">
+                    <span class="submit-hint">Our AI will score and rank attractions for you</span>
+                    <button type="submit" class="submit-btn">
+                        ✨ Get Recommendations
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- How it works -->
+    <div class="how-section">
+        <div class="how-title">How it works</div>
+        <div class="how-sub">Three simple steps to your perfect itinerary</div>
+        <div class="how-grid">
+            <div class="how-card" style="animation-delay:0.1s">
+                <div class="how-num">01</div>
+                <span class="how-icon">🎛️</span>
+                <div class="how-card-title">Set Your Preferences</div>
+                <div class="how-card-desc">Tell us your budget, travel style, preferred district and category.</div>
+            </div>
+            <div class="how-card" style="animation-delay:0.2s">
+                <div class="how-num">02</div>
+                <span class="how-icon">🤖</span>
+                <div class="how-card-title">AI Scores Attractions</div>
+                <div class="how-card-desc">Our algorithm scores every attraction against your preferences in real time.</div>
+            </div>
+            <div class="how-card" style="animation-delay:0.3s">
+                <div class="how-num">03</div>
+                <span class="how-icon">🗺️</span>
+                <div class="how-card-title">Plan Your Route</div>
+                <div class="how-card-desc">Send your picks straight to the Trip Planner and generate an optimised route.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Animate how-cards on scroll
+    const hows = document.querySelectorAll('.how-card');
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = 1;
+                entry.target.style.transform = 'translateY(0)';
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    hows.forEach(h => {
+        h.style.opacity = 0;
+        h.style.transform = 'translateY(24px)';
+        h.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        obs.observe(h);
+    });
+</script>

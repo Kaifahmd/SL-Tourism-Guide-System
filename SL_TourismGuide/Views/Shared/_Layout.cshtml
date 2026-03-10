@@ -1,0 +1,1189 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SL Tourism Guide</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SL_TourismGuide.styles.css" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ── GLOBAL TOKENS ─────────────────────────── */
+        :root {
+            --jungle: #1a3a2a;
+            --moss: #2d5a3d;
+            --fern: #4a7c5f;
+            --sage: #7dab8a;
+            --gold: #c9922a;
+            --amber: #e8b86d;
+            --cream: #f7f0e3;
+            --sand: #ede0c4;
+            --dusk: #0d2218;
+            --nav-h: 72px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding-top: var(--nav-h);
+            background: var(--dusk);
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── NAVBAR ────────────────────────────────── */
+        .sl-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-h);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            transition: background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+        }
+
+            /* Transparent on hero pages, solid after scroll */
+            .sl-nav.scrolled {
+                background: rgba(13, 34, 24, 0.92);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                box-shadow: 0 1px 0 rgba(125,171,138,0.15), 0 8px 32px rgba(0,0,0,0.3);
+            }
+
+            .sl-nav.top {
+                background: linear-gradient(180deg, rgba(13,34,24,0.85) 0%, rgba(13,34,24,0) 100%);
+            }
+
+        .nav-inner {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        /* Brand */
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            flex-shrink: 0;
+            margin-right: 48px;
+        }
+
+        .nav-brand-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--gold), var(--amber));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 4px 14px rgba(201,146,42,0.35);
+            flex-shrink: 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .nav-brand:hover .nav-brand-icon {
+            transform: rotate(-6deg) scale(1.1);
+            box-shadow: 0 8px 24px rgba(201,146,42,0.5);
+        }
+
+        .nav-brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .nav-brand-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--cream);
+            letter-spacing: 0.3px;
+        }
+
+        .nav-brand-sub {
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-top: 2px;
+        }
+
+        /* Nav links */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex: 1;
+        }
+
+            .nav-links > li > a,
+            .nav-links > li > .nav-dropbtn {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                padding: 8px 14px;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 13.5px;
+                font-weight: 400;
+                letter-spacing: 0.3px;
+                color: rgba(247,240,227,0.75);
+                text-decoration: none;
+                border-radius: 8px;
+                border: none;
+                background: transparent;
+                cursor: pointer;
+                transition: color 0.25s ease, background 0.25s ease;
+                white-space: nowrap;
+            }
+
+                .nav-links > li > a:hover,
+                .nav-links > li > .nav-dropbtn:hover {
+                    color: var(--cream);
+                    background: rgba(125,171,138,0.12);
+                }
+
+                .nav-links > li > a.active {
+                    color: var(--amber);
+                    background: rgba(201,146,42,0.1);
+                }
+
+        /* Dropdown */
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropbtn .drop-arrow {
+            font-size: 10px;
+            opacity: 0.6;
+            transition: transform 0.25s ease;
+        }
+
+        .nav-dropdown:hover .drop-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-panel {
+            position: absolute;
+            top: calc(100% + 12px);
+            left: 0;
+            min-width: 220px;
+            background: rgba(13,34,24,0.97);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(125,171,138,0.2);
+            border-radius: 14px;
+            padding: 8px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 100;
+        }
+
+        .nav-dropdown:hover .dropdown-panel,
+        .nav-dropdown:focus-within .dropdown-panel {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0);
+        }
+
+        .dropdown-panel a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            font-size: 13.5px;
+            color: rgba(247,240,227,0.75);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: color 0.2s, background 0.2s;
+        }
+
+            .dropdown-panel a:hover {
+                color: var(--cream);
+                background: rgba(125,171,138,0.15);
+            }
+
+            .dropdown-panel a .dp-icon {
+                font-size: 16px;
+                width: 24px;
+                text-align: center;
+                flex-shrink: 0;
+            }
+
+        .dropdown-divider {
+            height: 1px;
+            background: rgba(125,171,138,0.15);
+            margin: 6px 8px;
+        }
+
+        /* Right side nav controls */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        /* Language switcher */
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            background: rgba(13,34,24,0.6);
+            border: 1px solid rgba(201,146,42,0.35);
+            border-radius: 50px;
+            padding: 4px;
+            gap: 3px;
+        }
+
+        .lang-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+            padding: 6px 12px;
+            border-radius: 50px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            line-height: 1;
+        }
+
+            .lang-btn .lang-code {
+                font-family: 'DM Sans', sans-serif;
+                font-size: 9px;
+                font-weight: 600;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                color: var(--amber);
+                display: block;
+                line-height: 1;
+            }
+
+            .lang-btn .lang-native {
+                font-size: 13px;
+                color: var(--cream);
+                display: block;
+                line-height: 1.2;
+                font-weight: 500;
+            }
+
+            .lang-btn:hover {
+                background: rgba(201,146,42,0.15);
+            }
+
+                .lang-btn:hover .lang-native {
+                    color: var(--amber);
+                }
+
+            .lang-btn.active-lang,
+            .lang-btn[data-active="true"] {
+                background: linear-gradient(135deg, var(--gold), var(--amber));
+            }
+
+                .lang-btn.active-lang .lang-code,
+                .lang-btn.active-lang .lang-native {
+                    color: var(--dusk) !important;
+                }
+
+        /* Hamburger for mobile */
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            margin-left: auto;
+        }
+
+        .ham-line {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--cream);
+            border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .nav-hamburger.open .ham-line:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .nav-hamburger.open .ham-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-hamburger.open .ham-line:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* Mobile drawer */
+        .mobile-drawer {
+            display: none;
+            position: fixed;
+            top: var(--nav-h);
+            left: 0;
+            right: 0;
+            background: rgba(13,34,24,0.97);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(125,171,138,0.2);
+            padding: 20px 24px 28px;
+            z-index: 999;
+            flex-direction: column;
+            gap: 4px;
+            transform: translateY(-20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+
+            .mobile-drawer.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .mobile-drawer a {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 16px;
+                font-size: 15px;
+                color: rgba(247,240,227,0.8);
+                text-decoration: none;
+                border-radius: 10px;
+                transition: color 0.2s, background 0.2s;
+            }
+
+                .mobile-drawer a:hover {
+                    color: var(--cream);
+                    background: rgba(125,171,138,0.12);
+                }
+
+            .mobile-drawer .drawer-section-label {
+                font-size: 10px;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                color: var(--sage);
+                padding: 14px 16px 4px;
+            }
+
+        .mobile-lang {
+            display: flex;
+            gap: 10px;
+            padding: 14px 16px 0;
+            flex-wrap: wrap;
+        }
+
+            .mobile-lang a {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 10px 18px;
+                border-radius: 14px;
+                border: 1px solid rgba(201,146,42,0.3);
+                background: rgba(13,34,24,0.5);
+                text-decoration: none;
+                transition: all 0.25s;
+                min-width: 64px;
+            }
+
+                .mobile-lang a:hover {
+                    background: linear-gradient(135deg, var(--gold), var(--amber));
+                    border-color: transparent;
+                }
+
+                    .mobile-lang a:hover span {
+                        color: var(--dusk) !important;
+                    }
+
+        /* ── PAGE WRAPPER ──────────────────────────── */
+        .page-content {
+            min-height: calc(100vh - var(--nav-h));
+        }
+
+        /* Override Bootstrap container for dark theme */
+        .container {
+            max-width: 1300px;
+        }
+
+        /* ── FOOTER ────────────────────────────────── */
+        .sl-footer {
+            background: var(--jungle);
+            border-top: 1px solid rgba(125,171,138,0.15);
+            padding: 70px 40px 30px;
+            margin-top: 0;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid rgba(125,171,138,0.15);
+            margin-bottom: 30px;
+        }
+
+        .footer-brand .nav-brand-title {
+            font-size: 22px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .footer-brand .nav-brand-sub {
+            font-size: 11px;
+            display: block;
+            margin-bottom: 18px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--sage);
+            line-height: 1.7;
+            max-width: 280px;
+        }
+
+        .footer-col-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+            .footer-links a {
+                font-size: 14px;
+                color: var(--sage);
+                text-decoration: none;
+                transition: color 0.2s ease;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+                .footer-links a::before {
+                    content: '›';
+                    color: var(--fern);
+                    font-size: 16px;
+                    line-height: 1;
+                    transition: transform 0.2s ease, color 0.2s ease;
+                }
+
+                .footer-links a:hover {
+                    color: var(--cream);
+                }
+
+                    .footer-links a:hover::before {
+                        transform: translateX(4px);
+                        color: var(--amber);
+                    }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-copy {
+            font-size: 13px;
+            color: var(--fern);
+        }
+
+            .footer-copy a {
+                color: var(--sage);
+                text-decoration: none;
+                transition: color 0.2s;
+            }
+
+                .footer-copy a:hover {
+                    color: var(--amber);
+                }
+
+        .footer-langs {
+            display: flex;
+            gap: 6px;
+        }
+
+        .footer-langs {
+            display: flex;
+            gap: 8px;
+        }
+
+        .footer-lang-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(201,146,42,0.25);
+            color: var(--sage);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            background: rgba(13,34,24,0.4);
+            min-width: 54px;
+        }
+
+            .footer-lang-btn span {
+                color: var(--sage);
+                transition: color 0.2s;
+            }
+
+            .footer-lang-btn:hover {
+                background: rgba(201,146,42,0.15);
+                border-color: var(--gold);
+            }
+
+                .footer-lang-btn:hover span {
+                    color: var(--amber);
+                }
+
+        /* ── CHAT ASSISTANT ────────────────────────── */
+        #chatFab {
+            position: fixed;
+            right: 28px;
+            bottom: 28px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--moss), var(--fern));
+            color: #fff;
+            font-size: 22px;
+            box-shadow: 0 8px 28px rgba(45,90,61,0.5), 0 0 0 0 rgba(201,146,42,0);
+            z-index: 9999;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: chatPulse 3s ease-in-out infinite;
+        }
+
+            #chatFab:hover {
+                transform: scale(1.1) translateY(-3px);
+                box-shadow: 0 14px 40px rgba(45,90,61,0.6);
+                animation: none;
+            }
+
+        @@keyframes chatPulse {
+            0%, 100%
+
+        {
+            box-shadow: 0 8px 28px rgba(45,90,61,0.5), 0 0 0 0 rgba(201,146,42,0.4);
+        }
+
+        50% {
+            box-shadow: 0 8px 28px rgba(45,90,61,0.5), 0 0 0 10px rgba(201,146,42,0);
+        }
+
+        }
+
+        #chatBox {
+            position: fixed;
+            right: 28px;
+            bottom: 100px;
+            width: 340px;
+            max-width: calc(100vw - 40px);
+            background: var(--jungle);
+            border: 1px solid rgba(125,171,138,0.25);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            overflow: hidden;
+            z-index: 9999;
+            display: none;
+            transform: scale(0.95) translateY(10px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+            #chatBox.chat-open {
+                display: block;
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+
+        #chatHeader {
+            background: linear-gradient(135deg, var(--moss), var(--fern));
+            color: var(--cream);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-avatar {
+            width: 32px;
+            height: 32px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .chat-header-name {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .chat-header-status {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 1px;
+        }
+
+        #chatClose {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: var(--cream);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+            #chatClose:hover {
+                background: rgba(255,255,255,0.25);
+            }
+
+        #chatBody {
+            height: 300px;
+            overflow-y: auto;
+            padding: 16px;
+            background: var(--dusk);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--fern) transparent;
+        }
+
+        .msg {
+            padding: 10px 14px;
+            border-radius: 14px;
+            max-width: 88%;
+            font-size: 13.5px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .bot {
+            background: rgba(45,90,61,0.35);
+            border: 1px solid rgba(125,171,138,0.2);
+            color: var(--cream);
+            border-bottom-left-radius: 4px;
+            align-self: flex-start;
+        }
+
+            .bot a {
+                color: var(--amber);
+                text-decoration: underline;
+                text-decoration-color: rgba(232,184,109,0.35);
+                font-weight: 500;
+                transition: color 0.2s;
+            }
+
+                .bot a:hover {
+                    color: var(--cream);
+                }
+
+            .bot b, .bot strong {
+                color: var(--cream);
+                font-weight: 600;
+            }
+
+        .user {
+            background: linear-gradient(135deg, var(--gold), var(--amber));
+            color: var(--dusk);
+            font-weight: 500;
+            border-bottom-right-radius: 4px;
+            align-self: flex-end;
+        }
+
+        #chatFooter {
+            padding: 12px 14px;
+            display: flex;
+            gap: 8px;
+            border-top: 1px solid rgba(125,171,138,0.15);
+            background: var(--jungle);
+        }
+
+        #chatInput {
+            flex: 1;
+            background: rgba(13,34,24,0.6);
+            border: 1px solid rgba(125,171,138,0.25);
+            border-radius: 50px;
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            padding: 8px 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+            #chatInput::placeholder {
+                color: var(--sage);
+                opacity: 0.6;
+            }
+
+            #chatInput:focus {
+                border-color: var(--fern);
+            }
+
+        #chatSend {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--gold), var(--amber));
+            color: var(--dusk);
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            #chatSend:hover {
+                transform: scale(1.1);
+                box-shadow: 0 4px 14px rgba(201,146,42,0.4);
+            }
+
+        /* ── RESPONSIVE ────────────────────────────── */
+        @@media (max-width: 992px) {
+            .sl-nav
+
+        {
+            padding: 0 20px;
+        }
+
+        .nav-links,
+        .nav-right {
+            display: none !important;
+        }
+
+        .nav-hamburger {
+            display: flex;
+        }
+
+        .mobile-drawer {
+            display: flex;
+        }
+
+        .footer-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
+        }
+
+        }
+
+        @@media (max-width: 600px) {
+            .footer-grid
+
+        {
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+
+        .sl-footer {
+            padding: 50px 24px 24px;
+        }
+
+        .footer-bottom {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── NAVBAR ──────────────────────────────────── -->
+    <nav class="sl-nav top" id="slNav" role="navigation" aria-label="Main navigation">
+        <div class="nav-inner">
+
+            <!-- Brand -->
+            <a href="/" class="nav-brand" aria-label="SL Tourism Guide Home">
+                <div class="nav-brand-icon">🌿</div>
+                <div class="nav-brand-text">
+                    <span class="nav-brand-title">SL Tourism</span>
+                    <span class="nav-brand-sub">Pearl of Asia</span>
+                </div>
+            </a>
+
+            <!-- Desktop nav links -->
+            <ul class="nav-links" role="list">
+                <li><a href="/" class="nav-link-item">Home</a></li>
+                <li><a href="/Attractions">Attractions</a></li>
+                <li><a href="/Events">Events</a></li>
+                <li><a href="/Transport">Transport</a></li>
+                <li><a href="/TripPlanner">Trip Planner</a></li>
+                <li><a href="/Recommendations">AI Recommendations</a></li>
+
+                
+            </ul>
+
+            <!-- Language + Right controls -->
+            <div class="nav-right">
+                <div class="lang-switcher" role="group" aria-label="Language selector">
+                    <a class="lang-btn" href="/Language/Set?lang=en&returnUrl=@Context.Request.Path" title="English">
+                        @* <span class="lang-code">EN</span> *@
+                        <span class="lang-native">Eng</span>
+                    </a>
+                    <a class="lang-btn" href="/Language/Set?lang=si&returnUrl=@Context.Request.Path" title="Sinhala">
+                        @* <span class="lang-code">SI</span> *@
+                        <span class="lang-native">සිං</span>
+                    </a>
+                    <a class="lang-btn" href="/Language/Set?lang=ta&returnUrl=@Context.Request.Path" title="Tamil">
+                        @* <span class="lang-code">TA</span> *@
+                        <span class="lang-native">தமி</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile hamburger -->
+            <button class="nav-hamburger" id="navHam" aria-label="Toggle menu" aria-expanded="false">
+                <span class="ham-line"></span>
+                <span class="ham-line"></span>
+                <span class="ham-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-label="Mobile menu">
+        <a href="/">🏠 Home</a>
+        <a href="/Attractions">🗺️ Attractions</a>
+        <a href="/Events">🥁 Events</a>
+        <a href="/Transport">🚂 Transport</a>
+        <a href="/TripPlanner">📍 Trip Planner</a>
+        <a href="/Recommendations">✨ AI Recommendations</a>
+
+        <div class="drawer-section-label">Language / භාෂාව / மொழி</div>
+        <div class="mobile-lang">
+            <a href="/Language/Set?lang=en&returnUrl=@Context.Request.Path" title="English">
+                @* <span style="display:block;font-size:9px;letter-spacing:1.5px;color:var(--amber);line-height:1;">EN</span> *@
+                <span style="display:block;font-size:13px;color:var(--cream);line-height:1.3;">Eng</span>
+            </a>
+            <a href="/Language/Set?lang=si&returnUrl=@Context.Request.Path" title="Sinhala">
+                @* <span style="display:block;font-size:9px;letter-spacing:1.5px;color:var(--amber);line-height:1;">SI</span> *@
+                <span style="display:block;font-size:13px;color:var(--cream);line-height:1.3;">සිංහල</span>
+            </a>
+            <a href="/Language/Set?lang=ta&returnUrl=@Context.Request.Path" title="Tamil">
+                @* <span style="display:block;font-size:9px;letter-spacing:1.5px;color:var(--amber);line-height:1;">TA</span> *@
+                <span style="display:block;font-size:13px;color:var(--cream);line-height:1.3;">தமிழ்</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ── PAGE CONTENT ─────────────────────────────── -->
+    <div class="page-content">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- ── FOOTER ──────────────────────────────────── -->
+    <footer class="sl-footer" role="contentinfo">
+        <div class="footer-inner">
+            <div class="footer-grid">
+
+                <!-- Brand col -->
+                <div class="footer-brand">
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                        <div class="nav-brand-icon" style="width:42px;height:42px;font-size:20px;">🌿</div>
+                        <div>
+                            <span class="nav-brand-title">SL Tourism Guide</span>
+                            <span class="nav-brand-sub">Pearl of Asia</span>
+                        </div>
+                    </div>
+                    <p>
+                        Your complete companion for exploring Sri Lanka — from tropical beaches and ancient temples
+                        to misty highlands and abundant wildlife.
+                    </p>
+                </div>
+
+                <!-- Explore col -->
+                <div>
+                    <div class="footer-col-title">Explore</div>
+                    <ul class="footer-links">
+                        <li><a href="/Attractions">Attractions</a></li>
+                        <li><a href="/Events">Events & Festivals</a></li>
+                        <li><a href="/Transport">Transport Routes</a></li>
+                        <li><a href="/TripPlanner">Trip Planner</a></li>
+                    </ul>
+                </div>
+
+                <!-- Discover col -->
+                <div>
+                    <div class="footer-col-title">Discover</div>
+                    <ul class="footer-links">
+                        <li><a href="/Recommendations">AI Recommendations</a></li>
+                        <li><a href="/Attractions?type=beach">Beaches</a></li>
+                        <li><a href="/Attractions?type=heritage">Heritage Sites</a></li>
+                        <li><a href="/Attractions?type=wildlife">Wildlife Parks</a></li>
+                    </ul>
+                </div>
+
+                <!-- Info col -->
+                <div>
+                    <div class="footer-col-title">Info</div>
+                    <ul class="footer-links">
+                        <li><a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy Policy</a></li>
+                        <li><a href="/Language/Set?lang=si&returnUrl=/">සිංහල</a></li>
+                        <li><a href="/Language/Set?lang=ta&returnUrl=/">தமிழ்</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer bottom -->
+            <div class="footer-bottom">
+                <div class="footer-copy">
+                    &copy; 2026 SL Tourism Guide &nbsp;·&nbsp;
+                    <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                </div>
+                <div class="footer-langs">
+                    <a class="footer-lang-btn" href="/Language/Set?lang=en&returnUrl=/">
+                        @* <span style="display:block;font-size:9px;letter-spacing:1px;opacity:0.7;line-height:1;">EN</span> *@
+                        <span style="display:block;font-size:12px;line-height:1.3;">Eng</span>
+                    </a>
+                    <a class="footer-lang-btn" href="/Language/Set?lang=si&returnUrl=/">
+                        @* <span style="display:block;font-size:9px;letter-spacing:1px;opacity:0.7;line-height:1;">SI</span> *@
+                        <span style="display:block;font-size:12px;line-height:1.3;">සිං</span>
+                    </a>
+                    <a class="footer-lang-btn" href="/Language/Set?lang=ta&returnUrl=/">
+                        @* <span style="display:block;font-size:9px;letter-spacing:1px;opacity:0.7;line-height:1;">TA</span> *@
+                        <span style="display:block;font-size:12px;line-height:1.3;">தமி</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ── FLOATING CHAT ──────────────────────────── -->
+    <button id="chatFab" type="button" title="Tourism Assistant" aria-label="Open Tourism Assistant">🌿</button>
+
+    <div id="chatBox" role="dialog" aria-label="Tourism Assistant Chat">
+        <div id="chatHeader">
+            <div class="chat-header-info">
+                <div class="chat-avatar">🌿</div>
+                <div>
+                    <div class="chat-header-name">Tourism Assistant</div>
+                    <div class="chat-header-status">Online · Ask me anything</div>
+                </div>
+            </div>
+            <button id="chatClose" aria-label="Close chat">✕</button>
+        </div>
+
+        <div id="chatBody" aria-live="polite"></div>
+
+        <div id="chatFooter">
+            <input id="chatInput" placeholder="e.g., best beach in south…" aria-label="Chat message" autocomplete="off" />
+            <button id="chatSend" aria-label="Send message">➤</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        // ── Navbar scroll behaviour ───────────────────
+        const slNav = document.getElementById('slNav');
+        function updateNav() {
+            if (window.scrollY > 40) {
+                slNav.classList.remove('top');
+                slNav.classList.add('scrolled');
+            } else {
+                slNav.classList.add('top');
+                slNav.classList.remove('scrolled');
+            }
+        }
+        window.addEventListener('scroll', updateNav, { passive: true });
+        updateNav();
+
+        // ── Active nav link highlight ─────────────────
+        const currentPath = window.location.pathname.toLowerCase();
+        document.querySelectorAll('.nav-links a, .mobile-drawer a').forEach(a => {
+            const href = a.getAttribute('href')?.toLowerCase();
+            if (href && href !== '/' && currentPath.startsWith(href)) {
+                a.classList.add('active');
+                a.style.color = 'var(--amber)';
+            }
+        });
+
+        // ── Mobile hamburger ──────────────────────────
+        const navHam = document.getElementById('navHam');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+
+        navHam.addEventListener('click', () => {
+            const open = navHam.classList.toggle('open');
+            navHam.setAttribute('aria-expanded', open);
+            mobileDrawer.classList.toggle('open', open);
+        });
+
+        // Close drawer on link click
+        mobileDrawer.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                navHam.classList.remove('open');
+                mobileDrawer.classList.remove('open');
+                navHam.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // ── Chat assistant ────────────────────────────
+        const chatFab    = document.getElementById('chatFab');
+        const chatBox    = document.getElementById('chatBox');
+        const chatClose  = document.getElementById('chatClose');
+        const chatBody   = document.getElementById('chatBody');
+        const chatInput  = document.getElementById('chatInput');
+        const chatSend   = document.getElementById('chatSend');
+
+        function addMsg(text, who) {
+            const div = document.createElement('div');
+            div.className = 'msg ' + who;
+            // Bot replies may contain trusted HTML (links, bold) from our own API
+            if (who === 'bot') {
+                div.innerHTML = text;
+                // Style any links inside bot messages
+                div.querySelectorAll('a').forEach(a => {
+                    a.style.cssText = `
+                        color: var(--amber);
+                        text-decoration: underline;
+                        text-decoration-color: rgba(232,184,109,0.4);
+                        font-weight: 500;
+                        transition: color 0.2s;
+                    `;
+                    a.addEventListener('mouseenter', () => a.style.color = 'var(--cream)');
+                    a.addEventListener('mouseleave', () => a.style.color = 'var(--amber)');
+                });
+            } else {
+                // User input: use textContent to prevent XSS
+                div.textContent = text;
+            }
+            chatBody.appendChild(div);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        async function botReply(userText) {
+            try {
+                const res = await fetch(`/api/chat/ask?message=${encodeURIComponent(userText)}`);
+                return await res.text();
+            } catch {
+                return "Sorry, something went wrong. Please try again.";
+            }
+        }
+
+        function openChat() {
+            chatBox.style.display = 'block';
+            requestAnimationFrame(() => chatBox.classList.add('chat-open'));
+            if (chatBody.children.length === 0) {
+                addMsg("Hi! I'm your SL Tourism Assistant 🌴 Ask me about places, budgets, or trip planning!", 'bot');
+            }
+            chatInput.focus();
+        }
+
+        function closeChat() {
+            chatBox.classList.remove('chat-open');
+            setTimeout(() => { chatBox.style.display = 'none'; }, 300);
+        }
+
+        chatFab.addEventListener('click', () => {
+            chatBox.style.display === 'none' || !chatBox.classList.contains('chat-open') ? openChat() : closeChat();
+        });
+
+        chatClose.addEventListener('click', closeChat);
+
+        function sendMsg() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            addMsg(text, 'user');
+            chatInput.value = '';
+
+            // Typing indicator
+            const typing = document.createElement('div');
+            typing.className = 'msg bot';
+            typing.textContent = '…';
+            typing.id = 'typingIndicator';
+            chatBody.appendChild(typing);
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            botReply(text).then(reply => {
+                const indicator = document.getElementById('typingIndicator');
+                if (indicator) indicator.remove();
+                addMsg(reply, 'bot');
+            });
+        }
+
+        chatSend.addEventListener('click', sendMsg);
+        chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendMsg(); });
+    </script>
+</body>
+</html>

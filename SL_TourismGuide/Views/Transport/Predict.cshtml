@@ -1,0 +1,543 @@
+﻿@{
+    ViewData["Title"] = "AI Transport Prediction";
+}
+
+<style>
+    /* ── PAGE HERO ─────────────────────────────────── */
+    .page-hero {
+        background: linear-gradient(135deg, var(--jungle) 0%, var(--dusk) 100%);
+        padding: 80px 0 70px;
+        margin: 0 -12px;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+    }
+
+        .page-hero::before {
+            content: '🤖';
+            position: absolute;
+            font-size: 280px;
+            opacity: 0.04;
+            top: -30px;
+            right: 0;
+            pointer-events: none;
+            line-height: 1;
+        }
+
+        .page-hero::after {
+            content: '🧠';
+            position: absolute;
+            font-size: 160px;
+            opacity: 0.03;
+            bottom: -20px;
+            left: 60px;
+            pointer-events: none;
+        }
+
+    .page-hero-eyebrow {
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 16px;
+        display: block;
+        animation: fadeUp 0.7s ease 0.1s both;
+    }
+
+    .page-hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(36px, 5.5vw, 68px);
+        font-weight: 900;
+        color: var(--cream);
+        line-height: 1.05;
+        margin-bottom: 18px;
+        animation: fadeUp 0.7s ease 0.25s both;
+    }
+
+        .page-hero-title em {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+    .page-hero-sub {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 20px;
+        color: var(--sage);
+        font-weight: 300;
+        animation: fadeUp 0.7s ease 0.4s both;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    @@keyframes fadeUp {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    /* ── FORM WRAP ──────────────────────────────────── */
+    .predict-wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 56px 20px 80px;
+    }
+
+    .predict-card {
+        background: rgba(45,90,61,0.12);
+        border: 1px solid rgba(125,171,138,0.2);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        animation: fadeUp 0.7s ease 0.5s both;
+    }
+
+    .predict-card-header {
+        background: linear-gradient(135deg, var(--moss), var(--jungle));
+        padding: 28px 36px;
+        border-bottom: 1px solid rgba(125,171,138,0.15);
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .predict-header-icon {
+        font-size: 36px;
+        width: 62px;
+        height: 62px;
+        background: rgba(201,146,42,0.15);
+        border: 1px solid rgba(201,146,42,0.3);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .predict-card-header h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--cream);
+        margin: 0 0 5px;
+    }
+
+    .predict-card-header p {
+        font-size: 13px;
+        color: var(--sage);
+        margin: 0;
+    }
+
+    .predict-card-body {
+        padding: 36px;
+    }
+
+    /* ── INPUT FIELDS ───────────────────────────────── */
+    .predict-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        margin-bottom: 36px;
+    }
+
+    .predict-field {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .field-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--amber);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .field-label-icon {
+        font-size: 16px;
+    }
+
+    .field-desc {
+        font-size: 12px;
+        color: var(--sage);
+        font-style: italic;
+        margin-top: -4px;
+    }
+
+    /* Slider input */
+    .range-wrap {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .nat-range {
+        flex: 1;
+        -webkit-appearance: none;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(125,171,138,0.2);
+        outline: none;
+        cursor: pointer;
+    }
+
+        .nat-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--amber));
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(201,146,42,0.4);
+            transition: transform 0.2s;
+        }
+
+            .nat-range::-webkit-slider-thumb:hover {
+                transform: scale(1.2);
+            }
+
+        .nat-range::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--amber));
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 8px rgba(201,146,42,0.4);
+        }
+
+    .range-val {
+        font-family: 'Playfair Display', serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--amber);
+        min-width: 48px;
+        text-align: right;
+        line-height: 1;
+    }
+
+        .range-val .range-unit {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--sage);
+            margin-left: 3px;
+        }
+
+    /* Level indicator dots */
+    .level-dots {
+        display: flex;
+        gap: 6px;
+        margin-top: 4px;
+    }
+
+    .level-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(125,171,138,0.2);
+        border: 1px solid rgba(125,171,138,0.3);
+        transition: background 0.2s;
+    }
+
+        .level-dot.active {
+            background: var(--amber);
+            border-color: var(--gold);
+            box-shadow: 0 0 6px rgba(201,146,42,0.4);
+        }
+
+    /* Number input for distance */
+    .nat-input-num {
+        background: rgba(13,34,24,0.55);
+        border: 1px solid rgba(125,171,138,0.25);
+        border-radius: 14px;
+        color: var(--cream);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 22px;
+        font-weight: 500;
+        padding: 16px 22px;
+        outline: none;
+        width: 100%;
+        transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+        .nat-input-num:focus {
+            border-color: var(--fern);
+            box-shadow: 0 0 0 3px rgba(74,124,95,0.2);
+        }
+
+        .nat-input-num::placeholder {
+            color: var(--sage);
+            opacity: 0.5;
+        }
+
+    /* Divider */
+    .form-divider {
+        height: 1px;
+        background: rgba(125,171,138,0.15);
+        margin: 4px 0 32px;
+    }
+
+    /* Submit */
+    .submit-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .submit-hint {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 16px;
+        color: var(--sage);
+        font-style: italic;
+    }
+
+    .submit-btn {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 16px 44px;
+        background: linear-gradient(135deg, var(--gold), var(--amber));
+        color: var(--dusk);
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: transform 0.25s, box-shadow 0.25s;
+        box-shadow: 0 8px 28px rgba(201,146,42,0.35);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(201,146,42,0.5);
+        }
+
+    /* Back link */
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--sage);
+        text-decoration: none;
+        margin-bottom: 32px;
+        display: block;
+        transition: color 0.2s, gap 0.2s;
+        animation: fadeUp 0.6s ease 0.45s both;
+    }
+
+        .back-link:hover {
+            color: var(--amber);
+        }
+
+    /* Info cards at bottom */
+    .info-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 40px;
+        animation: fadeUp 0.7s ease 0.8s both;
+    }
+
+    .info-card {
+        background: rgba(45,90,61,0.1);
+        border: 1px solid rgba(125,171,138,0.15);
+        border-radius: 16px;
+        padding: 22px 20px;
+        text-align: center;
+    }
+
+    .info-card-icon {
+        font-size: 28px;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .info-card-title {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--cream);
+        margin-bottom: 6px;
+    }
+
+    .info-card-desc {
+        font-size: 12px;
+        color: var(--sage);
+        line-height: 1.5;
+    }
+
+    @@media (max-width: 600px) {
+        .predict-card-body {
+            padding: 24px 20px;
+        }
+
+        .predict-card-header {
+            padding: 22px 24px;
+            flex-wrap: wrap;
+        }
+
+        .info-cards {
+            grid-template-columns: 1fr;
+        }
+
+        .submit-row {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .submit-btn {
+            justify-content: center;
+        }
+    }
+</style>
+
+<!-- ── HERO ──────────────────────────────────────── -->
+<div class="page-hero">
+    <span class="page-hero-eyebrow">✦ Machine Learning Powered</span>
+    <h1 class="page-hero-title">AI Transport <em>Predictor</em></h1>
+    <p class="page-hero-sub">Tell us your journey details and our model will recommend the smartest way to travel</p>
+</div>
+
+<!-- ── FORM ──────────────────────────────────────── -->
+<div class="predict-wrap">
+
+    <a href="/Transport" class="back-link">← Back to Transport Routes</a>
+
+    <div class="predict-card">
+        <div class="predict-card-header">
+            <div class="predict-header-icon">🤖</div>
+            <div>
+                <h3>Journey Details</h3>
+                <p>Enter your trip parameters and our AI will predict the best transport mode</p>
+            </div>
+        </div>
+
+        <div class="predict-card-body">
+            <form method="post" action="/Transport/Predict">
+                <div class="predict-fields">
+
+                    <!-- Distance -->
+                    <div class="predict-field">
+                        <div class="field-label">
+                            <span class="field-label-icon">📏</span> Distance
+                        </div>
+                        <div class="field-desc">Enter the total trip distance in kilometres</div>
+                        <input type="number" step="0.1" min="0.1" name="distanceKm"
+                               class="nat-input-num" placeholder="e.g. 45.5" required />
+                    </div>
+
+                    <!-- Traffic Level -->
+                    <div class="predict-field">
+                        <div class="field-label">
+                            <span class="field-label-icon">🚦</span> Traffic Level
+                        </div>
+                        <div class="field-desc">1 = free flow &nbsp;·&nbsp; 5 = heavy congestion</div>
+                        <div class="range-wrap">
+                            <input type="range" min="1" max="5" step="1" name="trafficLevel"
+                                   id="trafficRange" class="nat-range" value="3"
+                                   oninput="updateRange('traffic', this.value, 5)" />
+                            <div class="range-val" id="trafficVal">3 <span class="range-unit">/ 5</span></div>
+                        </div>
+                        <div class="level-dots" id="trafficDots">
+                            <div class="level-dot active"></div>
+                            <div class="level-dot active"></div>
+                            <div class="level-dot active"></div>
+                            <div class="level-dot"></div>
+                            <div class="level-dot"></div>
+                        </div>
+                    </div>
+
+                    <!-- Ticket Cost Level -->
+                    <div class="predict-field">
+                        <div class="field-label">
+                            <span class="field-label-icon">🎟️</span> Ticket Cost Level
+                        </div>
+                        <div class="field-desc">1 = very cheap &nbsp;·&nbsp; 4 = expensive</div>
+                        <div class="range-wrap">
+                            <input type="range" min="1" max="4" step="1" name="ticketCostLevel"
+                                   id="costRange" class="nat-range" value="2"
+                                   oninput="updateRange('cost', this.value, 4)" />
+                            <div class="range-val" id="costVal">2 <span class="range-unit">/ 4</span></div>
+                        </div>
+                        <div class="level-dots" id="costDots">
+                            <div class="level-dot active"></div>
+                            <div class="level-dot active"></div>
+                            <div class="level-dot"></div>
+                            <div class="level-dot"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="form-divider"></div>
+
+                <div class="submit-row">
+                    <span class="submit-hint">Results in under a second</span>
+                    <button type="submit" class="submit-btn">🤖 Predict Best Mode</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Info cards -->
+    <div class="info-cards">
+        <div class="info-card">
+            <span class="info-card-icon">🚂</span>
+            <div class="info-card-title">Train</div>
+            <div class="info-card-desc">Best for long distances with low-medium traffic</div>
+        </div>
+        <div class="info-card">
+            <span class="info-card-icon">🚌</span>
+            <div class="info-card-title">Bus</div>
+            <div class="info-card-desc">Ideal for medium distances at low cost</div>
+        </div>
+        <div class="info-card">
+            <span class="info-card-icon">🛺</span>
+            <div class="info-card-title">Tuk-Tuk</div>
+            <div class="info-card-desc">Perfect for short hops in busy local areas</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateRange(id, val, max) {
+        // Update displayed number
+        document.getElementById(id + 'Val').innerHTML =
+            `${val} <span class="range-unit">/ ${max}</span>`;
+
+        // Update dots
+        const dots = document.getElementById(id + 'Dots').querySelectorAll('.level-dot');
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i < parseInt(val));
+        });
+
+        // Tint the slider track
+        const range = document.getElementById(id + 'Range');
+        const pct = ((val - 1) / (max - 1)) * 100;
+        range.style.background = `linear-gradient(90deg, var(--gold) ${pct}%, rgba(125,171,138,0.2) ${pct}%)`;
+    }
+
+    // Init slider tracks on load
+    updateRange('traffic', 3, 5);
+    updateRange('cost', 2, 4);
+</script>

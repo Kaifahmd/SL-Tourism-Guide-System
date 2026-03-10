@@ -1,0 +1,579 @@
+﻿@model List<SL_TourismGuide.ViewModels.RecommendationResultVM>
+@{
+    ViewData["Title"] = "Recommended Attractions";
+    var input = ViewBag.Input as SL_TourismGuide.ViewModels.RecommendationInputVM;
+}
+
+<style>
+    /* ── PAGE HERO ─────────────────────────────────── */
+    .page-hero {
+        background: linear-gradient(135deg, var(--jungle) 0%, var(--dusk) 100%);
+        padding: 80px 0 70px;
+        margin: 0 -12px;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+    }
+
+        .page-hero::before {
+            content: '✨';
+            position: absolute;
+            font-size: 260px;
+            opacity: 0.04;
+            top: -30px;
+            right: 0;
+            pointer-events: none;
+            line-height: 1;
+        }
+
+    .page-hero-eyebrow {
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 16px;
+        display: block;
+        animation: fadeUp 0.7s ease 0.1s both;
+    }
+
+    .page-hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(36px, 5.5vw, 68px);
+        font-weight: 900;
+        color: var(--cream);
+        line-height: 1.05;
+        margin-bottom: 18px;
+        animation: fadeUp 0.7s ease 0.25s both;
+    }
+
+        .page-hero-title em {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+    .page-hero-sub {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 20px;
+        color: var(--sage);
+        font-weight: 300;
+        animation: fadeUp 0.7s ease 0.4s both;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    @@keyframes fadeUp {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    /* ── RESULTS WRAP ───────────────────────────────── */
+    .results-wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 56px 20px 80px;
+    }
+
+    /* ── PREF SUMMARY STRIP ─────────────────────────── */
+    .pref-strip {
+        background: rgba(45,90,61,0.15);
+        border: 1px solid rgba(125,171,138,0.2);
+        border-radius: 16px;
+        padding: 18px 26px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 44px;
+        animation: fadeUp 0.6s ease 0.5s both;
+    }
+
+    .pref-label {
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--sage);
+        flex-shrink: 0;
+    }
+
+    .pref-divider {
+        color: rgba(125,171,138,0.3);
+    }
+
+    .pref-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(13,34,24,0.5);
+        border: 1px solid rgba(125,171,138,0.2);
+        border-radius: 50px;
+        padding: 5px 14px;
+        font-size: 12px;
+        letter-spacing: 1px;
+        color: var(--cream);
+    }
+
+        .pref-pill .pp-icon {
+            font-size: 13px;
+        }
+
+    .pref-pill-key {
+        color: var(--amber);
+        font-weight: 500;
+        margin-right: 3px;
+    }
+
+    /* ── RESULTS HEADER ─────────────────────────────── */
+    .results-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 28px;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .results-count {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 20px;
+        font-weight: 300;
+        color: var(--sage);
+    }
+
+        .results-count strong {
+            font-family: 'Playfair Display', serif;
+            color: var(--amber);
+            font-weight: 700;
+        }
+
+    .accent-divider {
+        width: 40px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+        border: none;
+        margin: 0 0 36px;
+    }
+
+    .try-again-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--sage);
+        text-decoration: none;
+        padding: 10px 22px;
+        border: 1px solid rgba(125,171,138,0.25);
+        border-radius: 50px;
+        transition: all 0.25s;
+    }
+
+        .try-again-link:hover {
+            background: rgba(125,171,138,0.1);
+            color: var(--cream);
+            border-color: var(--sage);
+        }
+
+    /* ── RESULT CARDS ───────────────────────────────── */
+    .rec-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        margin-bottom: 48px;
+    }
+
+    .rec-card {
+        background: rgba(45,90,61,0.12);
+        border: 1px solid rgba(125,171,138,0.18);
+        border-radius: 20px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        color: inherit;
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        position: relative;
+    }
+
+        .rec-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .rec-card:hover {
+            box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+            border-color: rgba(201,146,42,0.35);
+            transform: translateY(-6px) !important;
+        }
+
+    /* Rank badge on top card */
+    .rank-badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 3;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Playfair Display', serif;
+        font-size: 15px;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .rank-1 {
+        background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        color: var(--dusk);
+    }
+
+    .rank-2 {
+        background: linear-gradient(135deg, #94a3b8, #cbd5e1);
+        color: var(--dusk);
+    }
+
+    .rank-3 {
+        background: linear-gradient(135deg, #92400e, #b45309);
+        color: var(--cream);
+    }
+
+    .rank-other {
+        background: rgba(13,34,24,0.75);
+        border: 1px solid rgba(125,171,138,0.3);
+        color: var(--sage);
+    }
+
+    /* Image */
+    .rec-img-wrap {
+        position: relative;
+        height: 210px;
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--moss), var(--jungle));
+        flex-shrink: 0;
+    }
+
+        .rec-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+    .rec-card:hover .rec-img-wrap img {
+        transform: scale(1.06);
+    }
+
+    .rec-img-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 64px;
+        opacity: 0.3;
+    }
+
+    .rec-img-wrap::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 60px;
+        background: linear-gradient(0deg, rgba(13,34,24,0.7), transparent);
+        pointer-events: none;
+    }
+
+    /* Score bar */
+    .score-bar-wrap {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 10px 14px 12px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .score-bar-track {
+        flex: 1;
+        height: 4px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 2px;
+        overflow: hidden;
+    }
+
+    .score-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--fern), var(--gold));
+        border-radius: 2px;
+        transition: width 1s ease;
+    }
+
+    .score-text {
+        font-family: 'Playfair Display', serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--amber);
+        white-space: nowrap;
+    }
+
+    /* Body */
+    .rec-body {
+        padding: 22px 24px 26px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .rec-meta-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
+
+    .rec-tag {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--amber);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .rec-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--cream);
+        line-height: 1.25;
+        margin-bottom: 10px;
+    }
+
+    .rec-reason {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 16px;
+        font-weight: 300;
+        color: var(--sage);
+        line-height: 1.65;
+        margin-bottom: 20px;
+        flex: 1;
+        font-style: italic;
+    }
+
+    .rec-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--sage);
+        margin-top: auto;
+        transition: color 0.25s, gap 0.25s;
+        text-decoration: none;
+    }
+
+    .rec-card:hover .rec-cta {
+        color: var(--amber);
+        gap: 12px;
+    }
+
+    /* Empty state */
+    .empty-state {
+        text-align: center;
+        padding: 80px 40px;
+        color: var(--sage);
+    }
+
+        .empty-state h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--cream);
+            margin-bottom: 10px;
+        }
+
+    /* Bottom CTA */
+    .bottom-cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    .btn-primary-nat {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 14px 36px;
+        background: linear-gradient(135deg, var(--gold), var(--amber));
+        color: var(--dusk);
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.25s, box-shadow 0.25s;
+        box-shadow: 0 6px 22px rgba(201,146,42,0.3);
+    }
+
+        .btn-primary-nat:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(201,146,42,0.45);
+            color: var(--dusk);
+        }
+
+    @@media (max-width: 900px) {
+        .rec-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 560px) {
+        .rec-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- ── HERO ──────────────────────────────────────── -->
+<div class="page-hero">
+    <span class="page-hero-eyebrow">✦ AI-Scored Results</span>
+    <h1 class="page-hero-title">Your <em>Recommendations</em></h1>
+    <p class="page-hero-sub">Personalised picks ranked by how well they match your travel preferences</p>
+</div>
+
+<!-- ── RESULTS ───────────────────────────────────── -->
+<div class="results-wrap">
+
+    <!-- Preference summary strip -->
+    @if (input != null)
+    {
+        <div class="pref-strip">
+            <span class="pref-label">Your preferences</span>
+            <span class="pref-divider">·</span>
+            <span class="pref-pill"><span class="pp-icon">💰</span><span class="pref-pill-key">Budget:</span> @input.Budget</span>
+            <span class="pref-pill"><span class="pp-icon">🧭</span><span class="pref-pill-key">Style:</span> @input.TravelStyle</span>
+            @if (!string.IsNullOrWhiteSpace(input.District))
+            {
+                <span class="pref-pill"><span class="pp-icon">📍</span><span class="pref-pill-key">District:</span> @input.District</span>
+            }
+            @if (!string.IsNullOrWhiteSpace(input.Category))
+            {
+                <span class="pref-pill"><span class="pp-icon">🏷️</span><span class="pref-pill-key">Category:</span> @input.Category</span>
+            }
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <span style="font-size:60px;display:block;margin-bottom:20px;opacity:0.4;">✨</span>
+            <h3>No attractions matched</h3>
+            <p>Try broadening your preferences — remove the district or category filter.</p>
+            <a href="/Recommendations" class="btn-primary-nat" style="margin-top:28px; display:inline-flex;">← Try Again</a>
+        </div>
+    }
+    else
+    {
+        <div class="results-meta">
+            <div class="results-count">
+                <strong>@Model.Count</strong> attraction@(Model.Count == 1 ? "" : "s") recommended
+            </div>
+            <a href="/Recommendations" class="try-again-link">← Refine Preferences</a>
+        </div>
+        <hr class="accent-divider" />
+
+        <div class="rec-grid" id="recGrid">
+            @{
+                int rank = 1;
+            }
+            @foreach (var r in Model)
+            {
+                // Score percentage (assuming max score ~100)
+                var scorePercent = Math.Min((double)r.Score / 100.0 * 100, 100);
+                string rankClass = rank == 1 ? "rank-1" : rank == 2 ? "rank-2" : rank == 3 ? "rank-3" : "rank-other";
+
+                <a class="rec-card" href="/Attractions/Details/@r.Id">
+                    <div class="rec-img-wrap">
+                        @if (!string.IsNullOrEmpty(r.ImagePath))
+                        {
+                            <img src="@r.ImagePath" alt="@r.Title" loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="rec-img-placeholder">🏝️</div>
+                        }
+                        <div class="rank-badge @rankClass">@rank</div>
+                        <div class="score-bar-wrap">
+                            <div class="score-bar-track">
+                                <div class="score-bar-fill" style="width: @scorePercent%"></div>
+                            </div>
+                            <span class="score-text">@r.Score</span>
+                        </div>
+                    </div>
+                    <div class="rec-body">
+                        <div class="rec-meta-row">
+                            <span class="rec-tag">📍 @r.District</span>
+                            <span class="rec-tag">🏷️ @r.Category</span>
+                        </div>
+                        <div class="rec-title">@r.Title</div>
+                        @if (!string.IsNullOrWhiteSpace(r.Reason))
+                        {
+                            <div class="rec-reason">"@r.Reason"</div>
+                        }
+                        <span class="rec-cta">View Details →</span>
+                    </div>
+                </a>
+
+                rank++;
+            }
+        </div>
+
+        <!-- Bottom actions -->
+        <div class="bottom-cta">
+            <a href="/TripPlanner" class="btn-primary-nat">🗺️ Plan a Trip with These</a>
+            <a href="/Recommendations" class="try-again-link">← Refine Preferences</a>
+        </div>
+    }
+</div>
+
+<script>
+    // Staggered card reveal
+    const cards = document.querySelectorAll('.rec-card');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const i = Array.from(cards).indexOf(entry.target);
+                setTimeout(() => entry.target.classList.add('visible'), i * 90);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+    cards.forEach(c => observer.observe(c));
+</script>

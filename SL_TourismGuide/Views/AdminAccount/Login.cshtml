@@ -1,0 +1,257 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Admin Login";
+}
+
+<style>
+    /* Override body for login page — full screen centered */
+    body {
+        background: linear-gradient(135deg, var(--dusk) 0%, #0a1a10 50%, #0d2218 100%) !important;
+        min-height: 100vh;
+        display: flex !important;
+        flex-direction: column;
+    }
+
+    /* Hide topbar on login page for cleaner look */
+    .admin-topbar { display: none !important; }
+    .admin-main {
+        margin-top: 0 !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 40px 20px !important;
+    }
+
+    /* ── DECORATIVE BG ────────────────────────────── */
+    .login-bg-deco {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+    }
+
+    .deco-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.25;
+        animation: drift 12s ease-in-out infinite alternate;
+    }
+
+    .deco-orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, #2d5a3d, transparent); top: -150px; left: -100px; }
+    .deco-orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, #c9922a33, transparent); bottom: -100px; right: -80px; animation-delay: -6s; }
+
+    @@keyframes drift {
+        0%   { transform: translate(0, 0); }
+        100% { transform: translate(30px, -20px); }
+    }
+
+    /* ── LOGIN CARD ───────────────────────────────── */
+    .login-wrapper {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .login-brand {
+        text-align: center;
+        margin-bottom: 36px;
+        animation: fadeUp 0.7s ease 0.1s both;
+    }
+
+    .login-brand-icon {
+        width: 64px; height: 64px;
+        background: linear-gradient(135deg, var(--gold), var(--amber));
+        border-radius: 18px;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 30px;
+        box-shadow: 0 8px 28px rgba(201,146,42,0.4);
+        margin-bottom: 16px;
+    }
+
+    .login-brand-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 26px; font-weight: 700;
+        color: var(--cream);
+        display: block;
+    }
+
+    .login-brand-sub {
+        font-size: 11px; letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--amber); margin-top: 4px;
+        display: block;
+    }
+
+    .login-card {
+        background: rgba(45,90,61,0.12);
+        border: 1px solid rgba(125,171,138,0.2);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        animation: fadeUp 0.7s ease 0.3s both;
+    }
+
+    .login-card-header {
+        background: linear-gradient(135deg, var(--moss), var(--jungle));
+        padding: 22px 30px;
+        border-bottom: 1px solid rgba(125,171,138,0.15);
+        display: flex; align-items: center; gap: 12px;
+    }
+
+    .login-card-header .lh-icon { font-size: 22px; }
+
+    .login-card-header h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 20px; font-weight: 700;
+        color: var(--cream); margin: 0;
+    }
+
+    .login-card-body { padding: 32px 30px; }
+
+    .login-field { margin-bottom: 22px; }
+
+    .login-label {
+        font-size: 10px; letter-spacing: 2.5px;
+        text-transform: uppercase; color: var(--amber);
+        margin-bottom: 8px; display: block;
+    }
+
+    .login-input-wrap { position: relative; }
+
+    .login-input-icon {
+        position: absolute; left: 14px; top: 50%;
+        transform: translateY(-50%);
+        font-size: 15px; pointer-events: none; opacity: 0.5;
+    }
+
+    .login-input {
+        width: 100%;
+        background: rgba(13,34,24,0.6);
+        border: 1px solid rgba(125,171,138,0.25);
+        border-radius: 14px;
+        color: var(--cream);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 15px;
+        padding: 14px 16px 14px 42px;
+        outline: none;
+        transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .login-input::placeholder { color: var(--sage); opacity: 0.5; }
+
+    .login-input:focus {
+        border-color: var(--fern);
+        box-shadow: 0 0 0 3px rgba(74,124,95,0.2);
+    }
+
+    .error-msg {
+        background: rgba(239,68,68,0.1);
+        border: 1px solid rgba(239,68,68,0.25);
+        border-radius: 12px;
+        padding: 12px 16px;
+        color: #fca5a5;
+        font-size: 13px;
+        margin-bottom: 22px;
+        display: flex; align-items: center; gap: 8px;
+    }
+
+    .login-btn {
+        width: 100%;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px; font-weight: 500;
+        letter-spacing: 1.5px; text-transform: uppercase;
+        padding: 15px;
+        background: linear-gradient(135deg, var(--gold), var(--amber));
+        color: var(--dusk);
+        border: none; border-radius: 50px;
+        cursor: pointer;
+        transition: transform 0.25s, box-shadow 0.25s;
+        box-shadow: 0 8px 24px rgba(201,146,42,0.35);
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        margin-top: 8px;
+    }
+
+    .login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 36px rgba(201,146,42,0.5);
+    }
+
+    .login-footer {
+        text-align: center;
+        padding: 16px 30px 22px;
+        font-size: 12px;
+        color: var(--sage);
+        border-top: 1px solid rgba(125,171,138,0.1);
+    }
+
+    .login-footer a {
+        color: var(--amber); text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .login-footer a:hover { color: var(--cream); }
+
+    @@keyframes fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<!-- Decorative background -->
+<div class="login-bg-deco">
+    <div class="deco-orb deco-orb-1"></div>
+    <div class="deco-orb deco-orb-2"></div>
+</div>
+
+<div class="login-wrapper">
+
+    <!-- Brand -->
+    <div class="login-brand">
+        <div class="login-brand-icon">🌿</div>
+        <span class="login-brand-name">SL Tourism Guide</span>
+        <span class="login-brand-sub">Admin Portal</span>
+    </div>
+
+    <!-- Card -->
+    <div class="login-card">
+        <div class="login-card-header">
+            <span class="lh-icon">🔐</span>
+            <h2>Sign In</h2>
+        </div>
+
+        <div class="login-card-body">
+            @if (ViewBag.Error != null)
+            {
+                <div class="error-msg">⚠️ @ViewBag.Error</div>
+            }
+
+            <form method="post">
+                <div class="login-field">
+                    <label class="login-label">Username</label>
+                    <div class="login-input-wrap">
+                        <span class="login-input-icon">👤</span>
+                        <input name="username" class="login-input" placeholder="Enter username" required autocomplete="username" />
+                    </div>
+                </div>
+
+                <div class="login-field">
+                    <label class="login-label">Password</label>
+                    <div class="login-input-wrap">
+                        <span class="login-input-icon">🔑</span>
+                        <input name="password" type="password" class="login-input" placeholder="Enter password" required autocomplete="current-password" />
+                    </div>
+                </div>
+
+                <button type="submit" class="login-btn">🔐 Sign In to Admin</button>
+            </form>
+        </div>
+
+        <div class="login-footer">
+            <a href="/">← Back to SL Tourism Guide</a>
+        </div>
+    </div>
+</div>

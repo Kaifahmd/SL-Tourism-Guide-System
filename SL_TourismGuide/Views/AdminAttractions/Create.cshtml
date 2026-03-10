@@ -1,0 +1,91 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@model SL_TourismGuide.ViewModels.AttractionFormVM
+@{
+    ViewData["Title"] = "Add Attraction";
+}
+
+<h2>Add Attraction</h2>
+
+<form method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-2">
+        <label>Name</label>
+        <input class="form-control" asp-for="Name" />
+    </div>
+
+    <div class="mb-2">
+        <label>District</label>
+        <input class="form-control" asp-for="District" />
+    </div>
+
+    <div class="mb-2">
+        <label>Category</label>
+        <input class="form-control" asp-for="Category" />
+    </div>
+
+    <div class="mb-2">
+        <label>Description</label>
+        <textarea class="form-control" asp-for="Description"></textarea>
+    </div>
+
+    <div class="mb-2">
+        <label>Entry Fee</label>
+        <input class="form-control" asp-for="EntryFee" />
+    </div>
+
+    <!-- NEW FIELDS FOR AI RECOMMENDATION -->
+
+    <div class="mb-2">
+        <label>Popularity Score (1-5)</label>
+        <select class="form-control" asp-for="PopularityScore">
+            <option value="1">1 - Very Low</option>
+            <option value="2">2</option>
+            <option value="3" selected>3 - Medium</option>
+            <option value="4">4</option>
+            <option value="5">5 - Very Popular</option>
+        </select>
+    </div>
+
+    <div class="mb-2">
+        <label>Cost Level</label>
+        <select class="form-control" asp-for="CostLevel">
+            <option>Low</option>
+            <option selected>Medium</option>
+            <option>High</option>
+        </select>
+    </div>
+
+    <div class="mb-2">
+        <label>Travel Style</label>
+        <select class="form-control" asp-for="TravelStyle">
+            <option>Relax</option>
+            <option>Adventure</option>
+            <option selected>Culture</option>
+            <option>Family</option>
+        </select>
+    </div>
+
+    <!-- MAP INFO -->
+
+    <div class="mb-2">
+        <label>Latitude</label>
+        <input class="form-control" asp-for="Latitude" />
+    </div>
+
+    <div class="mb-2">
+        <label>Longitude</label>
+        <input class="form-control" asp-for="Longitude" />
+    </div>
+
+    <div class="mb-2">
+        <label>Image</label>
+        <input type="file" class="form-control" asp-for="ImageFile" />
+    </div>
+
+    <button class="btn btn-success mt-2">Save</button>
+    <a class="btn btn-secondary mt-2" href="/AdminAttractions">Cancel</a>
+</form>

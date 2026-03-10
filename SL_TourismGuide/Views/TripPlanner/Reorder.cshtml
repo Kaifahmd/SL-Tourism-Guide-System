@@ -1,0 +1,391 @@
+﻿@model List<SL_TourismGuide.Models.Attraction>
+@{
+    ViewData["Title"] = "Reorder Trip";
+}
+
+<style>
+    /* ── PAGE HERO ─────────────────────────────────── */
+    .page-hero {
+        background: linear-gradient(135deg, var(--jungle) 0%, var(--dusk) 100%);
+        padding: 70px 0 60px;
+        margin: 0 -12px;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+    }
+
+        .page-hero::before {
+            content: '🔀';
+            position: absolute;
+            font-size: 240px;
+            opacity: 0.04;
+            top: -20px;
+            right: 20px;
+            pointer-events: none;
+            line-height: 1;
+        }
+
+    .page-hero-eyebrow {
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 16px;
+        display: block;
+        animation: fadeUp 0.7s ease 0.1s both;
+    }
+
+    .page-hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(34px, 5.5vw, 64px);
+        font-weight: 900;
+        color: var(--cream);
+        line-height: 1.05;
+        margin-bottom: 14px;
+        animation: fadeUp 0.7s ease 0.25s both;
+    }
+
+        .page-hero-title em {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+    .page-hero-sub {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 19px;
+        color: var(--sage);
+        font-weight: 300;
+        animation: fadeUp 0.7s ease 0.4s both;
+        max-width: 440px;
+        margin: 0 auto;
+    }
+
+    @@keyframes fadeUp {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    /* ── REORDER WRAP ───────────────────────────────── */
+    .reorder-wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 56px 20px 80px;
+    }
+
+    .reorder-hint {
+        background: rgba(45,90,61,0.15);
+        border: 1px solid rgba(125,171,138,0.2);
+        border-radius: 14px;
+        padding: 16px 22px;
+        font-size: 14px;
+        color: var(--sage);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 32px;
+        animation: fadeUp 0.6s ease 0.5s both;
+    }
+
+        .reorder-hint .hint-icon {
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+    /* ── SORTABLE LIST ──────────────────────────────── */
+    #sortableList {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 32px;
+    }
+
+    .sort-item {
+        background: rgba(45,90,61,0.15);
+        border: 1px solid rgba(125,171,138,0.2);
+        border-radius: 16px;
+        padding: 18px 22px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        cursor: grab;
+        transition: border-color 0.25s, box-shadow 0.25s, background 0.25s, transform 0.2s;
+        user-select: none;
+        animation: fadeUp 0.5s ease both;
+    }
+
+        .sort-item:active {
+            cursor: grabbing;
+        }
+
+        .sort-item.dragging {
+            opacity: 0.5;
+            transform: scale(0.98);
+            border-color: rgba(201,146,42,0.4);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .sort-item.drag-over {
+            border-color: var(--amber);
+            background: rgba(201,146,42,0.08);
+            box-shadow: 0 0 0 2px rgba(201,146,42,0.25);
+        }
+
+        .sort-item:hover {
+            border-color: rgba(125,171,138,0.4);
+            background: rgba(45,90,61,0.25);
+        }
+
+    /* Stop number */
+    .stop-num {
+        width: 38px;
+        height: 38px;
+        background: linear-gradient(135deg, var(--moss), var(--fern));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Playfair Display', serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--cream);
+        flex-shrink: 0;
+        transition: background 0.25s;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    /* Drag handle */
+    .drag-handle {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        flex-shrink: 0;
+        opacity: 0.4;
+        transition: opacity 0.2s;
+        padding: 4px;
+    }
+
+    .sort-item:hover .drag-handle {
+        opacity: 0.8;
+    }
+
+    .dh-dot {
+        display: flex;
+        gap: 3px;
+    }
+
+        .dh-dot span {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--sage);
+            display: block;
+        }
+
+    /* Name & district */
+    .stop-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .stop-name {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--cream);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .stop-district {
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--sage);
+        margin-top: 3px;
+    }
+
+    /* Connector line between cards */
+    .stop-connector {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 2px 0;
+        opacity: 0.35;
+    }
+
+    .conn-dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--fern);
+    }
+
+    /* ── SUBMIT BUTTON ──────────────────────────────── */
+    .submit-btn {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 16px 48px;
+        background: linear-gradient(135deg, var(--gold), var(--amber));
+        color: var(--dusk);
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: transform 0.25s, box-shadow 0.25s;
+        box-shadow: 0 8px 28px rgba(201,146,42,0.35);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(201,146,42,0.5);
+        }
+
+    .btn-secondary-nat {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--sage);
+        text-decoration: none;
+        padding: 15px 30px;
+        border: 1px solid rgba(125,171,138,0.25);
+        border-radius: 50px;
+        transition: all 0.25s;
+    }
+
+        .btn-secondary-nat:hover {
+            background: rgba(125,171,138,0.1);
+            border-color: var(--sage);
+            color: var(--cream);
+        }
+
+    .actions-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+</style>
+
+<!-- ── HERO ──────────────────────────────────────── -->
+<div class="page-hero">
+    <span class="page-hero-eyebrow">✦ Customise Your Journey</span>
+    <h1 class="page-hero-title">Reorder <em>Stops</em></h1>
+    <p class="page-hero-sub">Drag and drop to arrange your perfect route through Sri Lanka</p>
+</div>
+
+<!-- ── REORDER FORM ──────────────────────────────── -->
+<div class="reorder-wrap">
+
+    <div class="reorder-hint">
+        <span class="hint-icon">☰</span>
+        <span>Drag each stop card up or down to reorder. The route will be generated in the order shown below.</span>
+    </div>
+
+    <form method="post" action="/TripPlanner/SaveReordered" id="reorderForm">
+        <ul id="sortableList">
+            @{
+                int idx = 1;
+            }
+            @foreach (var a in Model)
+            {
+                <li class="sort-item" draggable="true" data-id="@a.Id"
+                    style="animation-delay: @((idx - 1) * 60)ms">
+                    <div class="drag-handle">
+                        <div class="dh-dot"><span></span><span></span></div>
+                        <div class="dh-dot"><span></span><span></span></div>
+                        <div class="dh-dot"><span></span><span></span></div>
+                    </div>
+                    <div class="stop-num">@idx</div>
+                    <div class="stop-info">
+                        <div class="stop-name">@a.Name</div>
+                        <div class="stop-district">@a.District</div>
+                    </div>
+                </li>
+                idx++;
+            }
+        </ul>
+
+        <input type="hidden" name="orderedIds" id="orderedIds" />
+
+        <div class="actions-row">
+            <button type="submit" class="submit-btn">🗺️ Generate Route</button>
+            <a href="/TripPlanner" class="btn-secondary-nat">← Start Over</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    const list = document.getElementById('sortableList');
+    let draggedItem = null;
+
+    list.addEventListener('dragstart', e => {
+        draggedItem = e.target.closest('.sort-item');
+        setTimeout(() => draggedItem.classList.add('dragging'), 0);
+        e.dataTransfer.effectAllowed = 'move';
+    });
+
+    list.addEventListener('dragend', () => {
+        draggedItem?.classList.remove('dragging');
+        document.querySelectorAll('.sort-item').forEach(el => el.classList.remove('drag-over'));
+        draggedItem = null;
+        updateNumbers();
+    });
+
+    list.addEventListener('dragover', e => {
+        e.preventDefault();
+        document.querySelectorAll('.sort-item').forEach(el => el.classList.remove('drag-over'));
+        const after = getDragAfterElement(list, e.clientY);
+        if (after == null) {
+            list.appendChild(draggedItem);
+        } else {
+            after.classList.add('drag-over');
+            list.insertBefore(draggedItem, after);
+        }
+    });
+
+    function getDragAfterElement(container, y) {
+        const els = [...container.querySelectorAll('.sort-item:not(.dragging)')];
+        return els.reduce((closest, child) => {
+            const box = child.getBoundingClientRect();
+            const offset = y - box.top - box.height / 2;
+            if (offset < 0 && offset > closest.offset) {
+                return { offset, element: child };
+            }
+            return closest;
+        }, { offset: Number.NEGATIVE_INFINITY }).element;
+    }
+
+    function updateNumbers() {
+        list.querySelectorAll('.sort-item').forEach((item, i) => {
+            item.querySelector('.stop-num').textContent = i + 1;
+        });
+    }
+
+    document.getElementById('reorderForm').addEventListener('submit', e => {
+        const ids = [...list.querySelectorAll('.sort-item')].map(li => li.dataset.id);
+        document.getElementById('orderedIds').value = ids.join(',');
+    });
+</script>

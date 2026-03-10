@@ -1,0 +1,18 @@
+[
+  {
+    "ContainingType": "SL_TourismGuide.Controllers.ChatController",
+    "Method": "Ask",
+    "RelativePath": "api/chat/ask",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "message",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

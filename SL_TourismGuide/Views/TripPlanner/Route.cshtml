@@ -1,0 +1,554 @@
+﻿@model List<SL_TourismGuide.Models.Attraction>
+@{
+    ViewData["Title"] = "Optimized Trip Route";
+    var routeString = string.Join("/", Model.Select(a => $"{a.Latitude},{a.Longitude}"));
+    var pointsJson = System.Text.Json.JsonSerializer.Serialize(
+        Model.Select(a => new { name = a.Name, district = a.District, lat = a.Latitude, lng = a.Longitude })
+    );
+}
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="" />
+
+<style>
+    /* ── PAGE HERO ─────────────────────────────────── */
+    .page-hero {
+        background: linear-gradient(135deg, var(--jungle) 0%, var(--dusk) 100%);
+        padding: 70px 0 60px;
+        margin: 0 -12px;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+    }
+
+        .page-hero::before {
+            content: '✈️';
+            position: absolute;
+            font-size: 240px;
+            opacity: 0.04;
+            top: -20px;
+            right: 20px;
+            pointer-events: none;
+            line-height: 1;
+        }
+
+    .page-hero-eyebrow {
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 16px;
+        display: block;
+        animation: fadeUp 0.7s ease 0.1s both;
+    }
+
+    .page-hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(34px, 5.5vw, 64px);
+        font-weight: 900;
+        color: var(--cream);
+        line-height: 1.05;
+        margin-bottom: 14px;
+        animation: fadeUp 0.7s ease 0.25s both;
+    }
+
+        .page-hero-title em {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+    .page-hero-sub {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 19px;
+        color: var(--sage);
+        font-weight: 300;
+        animation: fadeUp 0.7s ease 0.4s both;
+        max-width: 440px;
+        margin: 0 auto;
+    }
+
+    @@keyframes fadeUp {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    /* ── LAYOUT ─────────────────────────────────────── */
+    .result-wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 56px 20px 80px;
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 40px;
+        align-items: start;
+    }
+
+    /* ── STATS STRIP ────────────────────────────────── */
+    .stats-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 28px;
+    }
+
+    .stat-card {
+        background: rgba(45,90,61,0.15);
+        border: 1px solid rgba(125,171,138,0.2);
+        border-radius: 16px;
+        padding: 20px 22px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        animation: fadeUp 0.6s ease both;
+    }
+
+    .stat-icon {
+        font-size: 28px;
+        flex-shrink: 0;
+        width: 48px;
+        height: 48px;
+        background: rgba(45,90,61,0.3);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .stat-label {
+        font-size: 10px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--sage);
+        margin-bottom: 4px;
+        display: block;
+    }
+
+    .stat-val {
+        font-family: 'Playfair Display', serif;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--amber);
+        line-height: 1;
+    }
+
+    .stat-unit {
+        font-size: 13px;
+        color: var(--sage);
+        margin-left: 4px;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    /* ── STOP LIST ──────────────────────────────────── */
+    .section-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(125,171,138,0.2);
+        }
+
+    .stops-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin-bottom: 32px;
+    }
+
+    .stop-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 0;
+        animation: fadeUp 0.5s ease both;
+    }
+
+    .stop-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 48px;
+        flex-shrink: 0;
+    }
+
+    .stop-badge {
+        width: 36px;
+        height: 36px;
+        background: linear-gradient(135deg, var(--gold), var(--amber));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Playfair Display', serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--dusk);
+        box-shadow: 0 4px 12px rgba(201,146,42,0.35);
+        flex-shrink: 0;
+        z-index: 1;
+    }
+
+    .stop-connector {
+        width: 2px;
+        flex: 1;
+        min-height: 24px;
+        background: linear-gradient(180deg, rgba(201,146,42,0.4), rgba(125,171,138,0.2));
+        margin: 4px 0;
+    }
+
+    .stop-info-block {
+        flex: 1;
+        background: rgba(45,90,61,0.12);
+        border: 1px solid rgba(125,171,138,0.18);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin-left: 12px;
+        margin-bottom: 12px;
+        transition: border-color 0.25s, background 0.25s;
+    }
+
+        .stop-info-block:hover {
+            border-color: rgba(201,146,42,0.3);
+            background: rgba(45,90,61,0.2);
+        }
+
+    .stop-name {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--cream);
+    }
+
+    .stop-district {
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--sage);
+        margin-top: 3px;
+    }
+
+    /* ── ACTION BUTTONS ─────────────────────────────── */
+    .actions-col {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .btn-primary-nat {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 14px 24px;
+        background: linear-gradient(135deg, var(--gold), var(--amber));
+        color: var(--dusk);
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.25s, box-shadow 0.25s;
+        box-shadow: 0 6px 22px rgba(201,146,42,0.3);
+    }
+
+        .btn-primary-nat:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(201,146,42,0.45);
+            color: var(--dusk);
+        }
+
+    .btn-secondary-nat {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 13px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--sage);
+        text-decoration: none;
+        padding: 13px 24px;
+        border: 1px solid rgba(125,171,138,0.25);
+        border-radius: 50px;
+        transition: all 0.25s;
+    }
+
+        .btn-secondary-nat:hover {
+            background: rgba(125,171,138,0.1);
+            border-color: var(--sage);
+            color: var(--cream);
+        }
+
+    /* ── MAP ────────────────────────────────────────── */
+    .map-col {
+        min-width: 0;
+    }
+
+    .map-wrap {
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(125,171,138,0.2);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        position: sticky;
+        top: calc(var(--nav-h) + 24px);
+        animation: fadeUp 0.7s ease 0.5s both;
+    }
+
+    #tripMap {
+        width: 100%;
+        height: 560px;
+    }
+
+    .map-footer {
+        background: rgba(13,34,24,0.95);
+        border-top: 1px solid rgba(125,171,138,0.15);
+        padding: 16px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .map-stop-count {
+        font-size: 13px;
+        color: var(--sage);
+    }
+
+        .map-stop-count strong {
+            color: var(--amber);
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+        }
+
+    /* Leaflet popup override */
+    .leaflet-popup-content-wrapper {
+        background: var(--jungle) !important;
+        border: 1px solid rgba(125,171,138,0.3) !important;
+        color: var(--cream) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4) !important;
+        font-family: 'DM Sans', sans-serif !important;
+    }
+
+    .leaflet-popup-tip {
+        background: var(--jungle) !important;
+    }
+
+    .leaflet-popup-close-button {
+        color: var(--sage) !important;
+    }
+
+    .stop-marker {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, #c9922a, #e8b86d);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Playfair Display', serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: #0d2218;
+        box-shadow: 0 4px 12px rgba(201,146,42,0.5);
+        border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    @@media (max-width: 900px) {
+        .result-wrap {
+            grid-template-columns: 1fr;
+        }
+
+        .map-wrap {
+            position: static;
+        }
+
+        #tripMap {
+            height: 400px;
+        }
+    }
+
+    @@media (max-width: 580px) {
+        .result-wrap {
+            padding: 36px 16px 60px;
+        }
+    }
+</style>
+
+<!-- ── HERO ──────────────────────────────────────── -->
+<div class="page-hero">
+    <span class="page-hero-eyebrow">✦ Your Optimised Journey</span>
+    <h1 class="page-hero-title">Your <em>Route</em></h1>
+    <p class="page-hero-sub">@Model.Count stops, perfectly ordered across the island</p>
+</div>
+
+<!-- ── RESULT LAYOUT ─────────────────────────────── -->
+<div class="result-wrap">
+
+    <!-- LEFT: Stats + Stops + Actions -->
+    <div>
+        <!-- Stats -->
+        <div class="stats-cards">
+            <div class="stat-card" style="animation-delay:0.1s">
+                <div class="stat-icon">📏</div>
+                <div>
+                    <span class="stat-label">Total Distance</span>
+                    <div><span class="stat-val">@ViewBag.TotalDistance</span><span class="stat-unit">km</span></div>
+                </div>
+            </div>
+            <div class="stat-card" style="animation-delay:0.2s">
+                <div class="stat-icon">⏱️</div>
+                <div>
+                    <span class="stat-label">Estimated Travel Time</span>
+                    <div><span class="stat-val">@ViewBag.EstimatedTime</span><span class="stat-unit">minutes</span></div>
+                </div>
+            </div>
+            <div class="stat-card" style="animation-delay:0.3s">
+                <div class="stat-icon">📍</div>
+                <div>
+                    <span class="stat-label">Total Stops</span>
+                    <div><span class="stat-val">@Model.Count</span><span class="stat-unit">attractions</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stop list -->
+        <div class="section-label" style="margin-top:8px;">Itinerary</div>
+        <div class="stops-list">
+            @{
+                int stopIdx = 1;
+            }
+            @foreach (var a in Model)
+            {
+                bool isLast = stopIdx == Model.Count;
+                <div class="stop-row" style="animation-delay: @((stopIdx) * 60)ms">
+                    <div class="stop-left">
+                        <div class="stop-badge">@stopIdx</div>
+                        @if (!isLast)
+                        {
+                            <div class="stop-connector"></div>
+                        }
+                    </div>
+                    <div class="stop-info-block">
+                        <div class="stop-name">@a.Name</div>
+                        <div class="stop-district">@a.District</div>
+                    </div>
+                </div>
+                stopIdx++;
+            }
+        </div>
+
+        <!-- Actions -->
+        <div class="section-label">Actions</div>
+        <div class="actions-col">
+            <a class="btn-primary-nat"
+               href="https://www.google.com/maps/dir/@routeString"
+               target="_blank" rel="noopener">
+                🗺️ Open Route in Google Maps
+            </a>
+            <a class="btn-secondary-nat" href="/TripPlanner/Reorder">
+                🔀 Reorder Stops
+            </a>
+            <a class="btn-secondary-nat" href="/TripPlanner">
+                ← Plan Another Trip
+            </a>
+        </div>
+    </div>
+
+    <!-- RIGHT: Map -->
+    <div class="map-col">
+        <div class="map-wrap">
+            <div id="tripMap"></div>
+            <div class="map-footer">
+                <span class="map-stop-count"><strong>@Model.Count</strong> stops on this route</span>
+                <span style="font-size:12px; color:var(--sage);">OpenStreetMap · No API key required</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+
+<script>
+    const points = @Html.Raw(pointsJson);
+
+    if (points && points.length >= 1) {
+        const map = L.map('tripMap').setView([points[0].lat, points[0].lng], 8);
+
+        // Dark-tinted OSM tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Gradient polyline — draw two lines for effect
+        const latlngs = points.map(p => [p.lat, p.lng]);
+
+        L.polyline(latlngs, {
+            color: '#1a3a2a',
+            weight: 8,
+            opacity: 0.6
+        }).addTo(map);
+
+        L.polyline(latlngs, {
+            color: '#c9922a',
+            weight: 3,
+            opacity: 0.9,
+            dashArray: '8, 6'
+        }).addTo(map);
+
+        // Fit bounds
+        const routeLine = L.polyline(latlngs);
+        map.fitBounds(routeLine.getBounds(), { padding: [40, 40] });
+
+        // Numbered markers
+        points.forEach((p, idx) => {
+            const icon = L.divIcon({
+                className: '',
+                html: `<div class="stop-marker">${idx + 1}</div>`,
+                iconSize: [32, 32],
+                iconAnchor: [16, 16],
+                popupAnchor: [0, -18]
+            });
+
+            L.marker([p.lat, p.lng], { icon })
+                .addTo(map)
+                .bindPopup(`
+                    <div style="font-family:'DM Sans',sans-serif; padding:4px 2px;">
+                        <div style="font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#7dab8a; margin-bottom:4px;">Stop ${idx + 1}</div>
+                        <div style="font-size:16px; font-weight:600; color:#f7f0e3;">${p.name}</div>
+                        <div style="font-size:12px; color:#7dab8a; margin-top:3px;">${p.district}</div>
+                    </div>
+                `);
+        });
+    }
+</script>

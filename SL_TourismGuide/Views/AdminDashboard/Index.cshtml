@@ -1,0 +1,426 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<style>
+    @@keyframes fadeUp {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    /* ── DASHBOARD HERO ───────────────────────────── */
+    .dash-hero {
+        background: linear-gradient(135deg, rgba(45,90,61,0.25), rgba(13,34,24,0.4));
+        border: 1px solid rgba(125,171,138,0.15);
+        border-radius: 22px;
+        padding: 36px 40px;
+        margin-bottom: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+        animation: fadeUp 0.6s ease 0.1s both;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .dash-hero::before {
+            content: '🌿';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.04;
+            right: -20px;
+            top: -40px;
+            pointer-events: none;
+        }
+
+    .dash-hero-left {
+        position: relative;
+        z-index: 1;
+    }
+
+    .dash-hero-eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .dash-hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(26px, 4vw, 40px);
+        font-weight: 700;
+        color: var(--cream);
+        line-height: 1.1;
+        margin-bottom: 8px;
+    }
+
+        .dash-hero-title em {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+    .dash-hero-sub {
+        font-size: 14px;
+        color: var(--sage);
+    }
+
+    .dash-hero-right {
+        position: relative;
+        z-index: 1;
+    }
+
+    .dash-logout-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 1px;
+        padding: 10px 22px;
+        background: rgba(239,68,68,0.1);
+        border: 1px solid rgba(239,68,68,0.25);
+        color: #fca5a5;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: all 0.25s;
+    }
+
+        .dash-logout-btn:hover {
+            background: rgba(239,68,68,0.2);
+            color: #fecaca;
+        }
+
+    /* ── SECTION LABEL ────────────────────────────── */
+    .section-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(125,171,138,0.15);
+        }
+
+    /* ── DASHBOARD GRID ───────────────────────────── */
+    .dash-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 48px;
+    }
+
+    .dash-card {
+        background: rgba(45,90,61,0.12);
+        border: 1px solid rgba(125,171,138,0.18);
+        border-radius: 20px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s, box-shadow 0.3s;
+    }
+
+        .dash-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dash-card:hover {
+            border-color: rgba(201,146,42,0.35);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+            transform: translateY(-5px) !important;
+        }
+
+    .dash-card-top {
+        padding: 28px 26px 20px;
+        flex: 1;
+    }
+
+    .dc-icon {
+        font-size: 36px;
+        margin-bottom: 18px;
+        display: block;
+        line-height: 1;
+    }
+
+    .dc-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--cream);
+        margin-bottom: 8px;
+    }
+
+    .dc-desc {
+        font-size: 13px;
+        color: var(--sage);
+        line-height: 1.6;
+    }
+
+    /* Coloured top accent line per card */
+    .dash-card::before {
+        content: '';
+        display: block;
+        height: 3px;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .dash-card:hover::before {
+        opacity: 1;
+    }
+
+    .dc-attractions::before {
+        background: linear-gradient(90deg, #4a7c5f, #7dab8a);
+    }
+
+    .dc-events::before {
+        background: linear-gradient(90deg, #c9922a, #e8b86d);
+    }
+
+    .dc-transport::before {
+        background: linear-gradient(90deg, #3b82f6, #7eb8f7);
+    }
+
+    .dc-translations::before {
+        background: linear-gradient(90deg, #8b5cf6, #c4b5fd);
+    }
+
+    .dash-card-footer {
+        padding: 14px 26px 20px;
+    }
+
+    .dc-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 10px 22px;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .dc-btn-green {
+        background: rgba(74,124,95,0.2);
+        border: 1px solid rgba(125,171,138,0.3);
+        color: var(--sage);
+    }
+
+        .dc-btn-green:hover {
+            background: rgba(74,124,95,0.35);
+            color: var(--cream);
+            transform: translateY(-1px);
+        }
+
+    .dc-btn-amber {
+        background: rgba(201,146,42,0.15);
+        border: 1px solid rgba(201,146,42,0.3);
+        color: var(--amber);
+    }
+
+        .dc-btn-amber:hover {
+            background: rgba(201,146,42,0.25);
+            color: var(--cream);
+            transform: translateY(-1px);
+        }
+
+    .dc-btn-blue {
+        background: rgba(59,130,246,0.12);
+        border: 1px solid rgba(59,130,246,0.25);
+        color: #7eb8f7;
+    }
+
+        .dc-btn-blue:hover {
+            background: rgba(59,130,246,0.22);
+            color: #bfdbfe;
+            transform: translateY(-1px);
+        }
+
+    .dc-btn-purple {
+        background: rgba(139,92,246,0.12);
+        border: 1px solid rgba(139,92,246,0.25);
+        color: #c4b5fd;
+    }
+
+        .dc-btn-purple:hover {
+            background: rgba(139,92,246,0.22);
+            color: #ddd6fe;
+            transform: translateY(-1px);
+        }
+
+    /* ── QUICK LINKS ──────────────────────────────── */
+    .quick-links {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+    }
+
+    .quick-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        letter-spacing: 1px;
+        color: var(--sage);
+        text-decoration: none;
+        padding: 8px 16px;
+        background: rgba(13,34,24,0.5);
+        border: 1px solid rgba(125,171,138,0.15);
+        border-radius: 50px;
+        transition: all 0.2s;
+    }
+
+        .quick-link:hover {
+            background: rgba(45,90,61,0.25);
+            border-color: rgba(125,171,138,0.3);
+            color: var(--cream);
+        }
+
+    @@media (max-width: 900px) {
+        .dash-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 540px) {
+        .dash-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- ── HERO ──────────────────────────────────────── -->
+<div class="dash-hero">
+    <div class="dash-hero-left">
+        <span class="dash-hero-eyebrow">✦ Control Centre</span>
+        <h1 class="dash-hero-title">Admin <em>Dashboard</em></h1>
+        <p class="dash-hero-sub">Manage attractions, events, transport routes and translations</p>
+    </div>
+    <div class="dash-hero-right">
+        <a asp-controller="AdminAccount" asp-action="Logout" class="dash-logout-btn">
+            🔒 Logout
+        </a>
+    </div>
+</div>
+
+<!-- ── MANAGE SECTION ────────────────────────────── -->
+<div class="section-label">Manage Content</div>
+
+<div class="dash-grid" id="dashGrid">
+
+    <!-- Attractions -->
+    <div class="dash-card dc-attractions">
+        <div class="dash-card-top">
+            <span class="dc-icon">🗺️</span>
+            <div class="dc-title">Attractions</div>
+            <div class="dc-desc">Add, edit and remove tourist destinations across all districts.</div>
+        </div>
+        <div class="dash-card-footer">
+            <a asp-controller="AdminAttractions" asp-action="Index" class="dc-btn dc-btn-green">
+                Open →
+            </a>
+        </div>
+    </div>
+
+    <!-- Events -->
+    <div class="dash-card dc-events">
+        <div class="dash-card-top">
+            <span class="dc-icon">🥁</span>
+            <div class="dc-title">Events</div>
+            <div class="dc-desc">Manage cultural festivals, ceremonies and upcoming events.</div>
+        </div>
+        <div class="dash-card-footer">
+            <a asp-controller="AdminEvents" asp-action="Index" class="dc-btn dc-btn-amber">
+                Open →
+            </a>
+        </div>
+    </div>
+
+    <!-- Transport -->
+    <div class="dash-card dc-transport">
+        <div class="dash-card-top">
+            <span class="dc-icon">🚂</span>
+            <div class="dc-title">Transport</div>
+            <div class="dc-desc">Update bus, train and tuk-tuk routes, schedules and notes.</div>
+        </div>
+        <div class="dash-card-footer">
+            <a asp-controller="AdminTransport" asp-action="Index" class="dc-btn dc-btn-blue">
+                Open →
+            </a>
+        </div>
+    </div>
+
+    <!-- Translations -->
+    <div class="dash-card dc-translations">
+        <div class="dash-card-top">
+            <span class="dc-icon">🌐</span>
+            <div class="dc-title">Translations</div>
+            <div class="dc-desc">Manage Sinhala and Tamil content translations for all pages.</div>
+        </div>
+        <div class="dash-card-footer">
+            <a asp-controller="AdminTranslations" asp-action="Index" class="dc-btn dc-btn-purple">
+                Open →
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<!-- ── QUICK LINKS ───────────────────────────────── -->
+<div class="section-label">Quick Links</div>
+<div class="quick-links">
+    <a href="/" class="quick-link">🏠 View Public Site</a>
+    <a href="/Attractions" class="quick-link">🗺️ Attractions</a>
+    <a href="/Events" class="quick-link">🥁 Events</a>
+    <a href="/Transport" class="quick-link">🚂 Transport</a>
+    <a href="/TripPlanner" class="quick-link">📍 Trip Planner</a>
+    <a href="/Recommendations" class="quick-link">✨ Recommendations</a>
+</div>
+
+<script>
+    // Staggered card reveal
+    const cards = document.querySelectorAll('.dash-card');
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const i = Array.from(cards).indexOf(entry.target);
+                setTimeout(() => entry.target.classList.add('visible'), i * 100);
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    cards.forEach(c => obs.observe(c));
+</script>

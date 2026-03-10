@@ -1,0 +1,505 @@
+﻿@model SL_TourismGuide.ViewModels.TranslationFormVM
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Edit Translation";
+}
+
+<style>
+    @@keyframes fadeUp {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+        animation: fadeUp 0.5s ease both;
+    }
+
+    .page-eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .page-title {
+        font-family: 'Playfair Display',serif;
+        font-size: clamp(24px,3.5vw,36px);
+        font-weight: 700;
+        color: var(--cream);
+        margin: 0;
+    }
+
+        .page-title em {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+    .form-card {
+        background: rgba(45,90,61,0.1);
+        border: 1px solid rgba(125,171,138,0.18);
+        border-radius: 22px;
+        overflow: hidden;
+        max-width: 820px;
+        animation: fadeUp 0.6s ease 0.15s both;
+        box-shadow: 0 16px 50px rgba(0,0,0,0.2);
+    }
+
+    .form-card-header {
+        background: linear-gradient(135deg,var(--moss),var(--jungle));
+        padding: 22px 30px;
+        border-bottom: 1px solid rgba(125,171,138,0.15);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+        .form-card-header h2 {
+            font-family: 'Playfair Display',serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--cream);
+            margin: 0;
+        }
+
+    .form-card-body {
+        padding: 32px 30px;
+    }
+
+    .form-section-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin: 28px 0 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+        .form-section-label:first-child {
+            margin-top: 0;
+        }
+
+        .form-section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(125,171,138,0.15);
+        }
+
+    .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+        .form-field:last-child {
+            margin-bottom: 0;
+        }
+
+    .field-label {
+        font-size: 10px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--amber);
+        display: block;
+    }
+
+    .nat-input, .nat-select, .nat-textarea {
+        background: rgba(13,34,24,0.6);
+        border: 1px solid rgba(125,171,138,0.25);
+        border-radius: 12px;
+        color: var(--cream);
+        font-family: 'DM Sans',sans-serif;
+        font-size: 14px;
+        padding: 12px 16px;
+        outline: none;
+        width: 100%;
+        transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .nat-textarea {
+        resize: vertical;
+        min-height: 110px;
+    }
+
+        .nat-input::placeholder, .nat-textarea::placeholder {
+            color: var(--sage);
+            opacity: 0.5;
+        }
+
+        .nat-input:focus, .nat-select:focus, .nat-textarea:focus {
+            border-color: var(--fern);
+            box-shadow: 0 0 0 3px rgba(74,124,95,0.2);
+        }
+
+    .nat-select {
+        appearance: none;
+        cursor: pointer;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237dab8a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+        padding-right: 38px;
+    }
+
+        .nat-select option {
+            background: var(--jungle);
+            color: var(--cream);
+        }
+
+    /* Validation error box */
+    .error-box {
+        background: rgba(239,68,68,0.1);
+        border: 1px solid rgba(239,68,68,0.25);
+        border-radius: 14px;
+        padding: 14px 20px;
+        color: #fca5a5;
+        font-size: 13px;
+        margin-bottom: 24px;
+    }
+
+        .error-box div {
+            margin-bottom: 4px;
+        }
+
+            .error-box div:last-child {
+                margin-bottom: 0;
+            }
+
+    /* Entity select with spinner */
+    .select-loading {
+        position: relative;
+    }
+
+    .select-spinner {
+        display: none;
+        position: absolute;
+        right: 44px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(125,171,138,0.3);
+        border-top-color: var(--amber);
+        border-radius: 50%;
+        animation: spin 0.6s linear infinite;
+    }
+    @@keyframes spin {
+        to
+
+    {
+        transform: translateY(-50%) rotate(360deg);
+    }
+
+    }
+
+    .select-loading.loading .select-spinner {
+        display: block;
+    }
+
+    /* Language picker tiles */
+    .lang-picker {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .lang-option {
+        position: relative;
+        cursor: pointer;
+    }
+
+        .lang-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+    .lang-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 12px 20px;
+        background: rgba(13,34,24,0.5);
+        border: 1.5px solid rgba(125,171,138,0.2);
+        border-radius: 12px;
+        transition: all 0.2s;
+        user-select: none;
+        min-width: 80px;
+    }
+
+        .lang-tile:hover {
+            background: rgba(45,90,61,0.25);
+        }
+
+    .lang-option input:checked + .lang-tile {
+        border-color: var(--gold);
+        background: rgba(201,146,42,0.1);
+    }
+
+    .lt-code {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--sage);
+        font-weight: 600;
+    }
+
+    .lt-native {
+        font-size: 20px;
+        color: var(--cream);
+        margin-top: 2px;
+    }
+
+    .lt-name {
+        font-size: 10px;
+        color: var(--sage);
+        margin-top: 2px;
+    }
+
+    .lang-option input:checked + .lang-tile .lt-code,
+    .lang-option input:checked + .lang-tile .lt-name {
+        color: var(--amber);
+    }
+
+    /* Actions */
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding-top: 28px;
+        flex-wrap: wrap;
+        border-top: 1px solid rgba(125,171,138,0.12);
+        margin-top: 12px;
+    }
+
+    .btn-save {
+        font-family: 'DM Sans',sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 13px 36px;
+        background: linear-gradient(135deg,var(--gold),var(--amber));
+        color: var(--dusk);
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: transform 0.25s,box-shadow 0.25s;
+        box-shadow: 0 6px 20px rgba(201,146,42,0.3);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(201,146,42,0.45);
+        }
+
+    .btn-cancel {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 12px 28px;
+        border-radius: 50px;
+        border: 1px solid rgba(125,171,138,0.25);
+        color: var(--sage);
+        text-decoration: none;
+        transition: all 0.25s;
+    }
+
+        .btn-cancel:hover {
+            background: rgba(125,171,138,0.1);
+            border-color: var(--sage);
+            color: var(--cream);
+        }
+
+    @@media (max-width:700px) {
+        .form-row-2 {
+            grid-template-columns: 1fr;
+        }
+
+        .form-card-body {
+            padding: 24px 20px;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <div>
+        <span class="page-eyebrow">✦ Admin · Translations</span>
+        <h1 class="page-title">Edit <em>Translation</em></h1>
+    </div>
+    <a href="/AdminTranslations" class="btn-cancel">← Back to List</a>
+</div>
+
+<div class="form-card">
+    <div class="form-card-header">
+        <span style="font-size:22px;">✏️</span>
+        <h2>Update Translation</h2>
+    </div>
+    <div class="form-card-body">
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="error-box">
+                @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <div>⚠️ @e.ErrorMessage</div>
+                }
+            </div>
+        }
+
+        <form method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+
+            <!-- Target Entity -->
+            <div class="form-section-label">Target Entity</div>
+
+            <div class="form-row-2">
+                <div class="form-field">
+                    <label class="field-label">Entity Type</label>
+                    <select id="EntityTypeSelect" class="nat-select" asp-for="EntityType" asp-items="Model.EntityTypeOptions"></select>
+                </div>
+                <div class="form-field">
+                    <label class="field-label">Entity</label>
+                    <div class="select-loading" id="entitySelectWrap">
+                        <select id="EntityIdSelect" class="nat-select" asp-for="EntityId" asp-items="Model.EntityOptions"></select>
+                        <div class="select-spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Language -->
+            <div class="form-section-label">Language</div>
+
+            <div class="form-field">
+                <div class="lang-picker">
+                    <label class="lang-option">
+                        <input type="radio" asp-for="Lang" value="si" />
+                        <div class="lang-tile">
+                            <span class="lt-code">SI</span>
+                            <span class="lt-native">සිං</span>
+                            <span class="lt-name">Sinhala</span>
+                        </div>
+                    </label>
+                    <label class="lang-option">
+                        <input type="radio" asp-for="Lang" value="ta" />
+                        <div class="lang-tile">
+                            <span class="lt-code">TA</span>
+                            <span class="lt-native">தமி</span>
+                            <span class="lt-name">Tamil</span>
+                        </div>
+                    </label>
+                    <label class="lang-option">
+                        <input type="radio" asp-for="Lang" value="en" />
+                        <div class="lang-tile">
+                            <span class="lt-code">EN</span>
+                            <span class="lt-native">Eng</span>
+                            <span class="lt-name">English</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Translated Content -->
+            <div class="form-section-label">Translated Content</div>
+
+            <div class="form-field">
+                <label class="field-label">Title (Translated)</label>
+                <input class="nat-input" asp-for="Title" placeholder="Translated title…" />
+            </div>
+
+            <div class="form-field">
+                <label class="field-label">Description (Translated)</label>
+                <textarea class="nat-textarea" asp-for="Description" placeholder="Translated description…"></textarea>
+            </div>
+
+            <div class="form-field">
+                <label class="field-label">
+                    Extra <span style="color:var(--sage);font-size:9px;letter-spacing:1px;">(Optional)</span>
+                </label>
+                <textarea class="nat-textarea" style="min-height:70px;" asp-for="Extra"
+                          placeholder="Optional: fee / time / notes in translated language…"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-save">💾 Update Translation</button>
+                <a class="btn-cancel" href="/AdminTranslations">← Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        async function loadEntities(keepSelected = true) {
+            const entityType = document.getElementById("EntityTypeSelect").value;
+            const entitySelect = document.getElementById("EntityIdSelect");
+            const wrap = document.getElementById("entitySelectWrap");
+            const currentSelected = entitySelect.value;
+
+            wrap.classList.add("loading");
+            entitySelect.innerHTML = "<option value=''>Loading…</option>";
+
+            try {
+                const res = await fetch(`/AdminTranslations/GetEntities?entityType=${encodeURIComponent(entityType)}`);
+                if (!res.ok) throw new Error();
+                const data = await res.json();
+                entitySelect.innerHTML = "";
+                if (data.length === 0) {
+                    entitySelect.innerHTML = "<option value=''>No items found</option>";
+                } else {
+                    for (const item of data) {
+                        const opt = document.createElement("option");
+                        opt.value = item.id;
+                        opt.text  = item.text;
+                        entitySelect.appendChild(opt);
+                    }
+                    if (keepSelected && currentSelected) {
+                        entitySelect.value = currentSelected;
+                    }
+                }
+            } catch {
+                entitySelect.innerHTML = "<option value=''>Failed to load</option>";
+            } finally {
+                wrap.classList.remove("loading");
+            }
+        }
+
+        document.getElementById("EntityTypeSelect")
+            .addEventListener("change", () => loadEntities(false));
+    </script>
+}

@@ -1,0 +1,1098 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+    :root {
+        --jungle: #1a3a2a;
+        --moss: #2d5a3d;
+        --fern: #4a7c5f;
+        --sage: #7dab8a;
+        --gold: #c9922a;
+        --amber: #e8b86d;
+        --cream: #f7f0e3;
+        --sand: #ede0c4;
+        --dusk: #0d2218;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background: var(--dusk);
+        color: var(--cream);
+        font-family: 'DM Sans', sans-serif;
+        overflow-x: hidden;
+    }
+
+    /* ── HERO ────────────────────────────────────── */
+    .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background: var(--dusk);
+    }
+
+    /* Animated gradient orbs */
+    .hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+    }
+
+    .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.35;
+        animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, #2d5a3d, #1a3a2a);
+        top: -150px;
+        left: -100px;
+        animation-delay: 0s;
+    }
+
+    .orb-2 {
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, #c9922a55, #1a3a2a00);
+        top: 30%;
+        right: -80px;
+        animation-delay: -5s;
+        opacity: 0.5;
+    }
+
+    .orb-3 {
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, #4a7c5f, #0d2218);
+        bottom: -100px;
+        left: 30%;
+        animation-delay: -9s;
+    }
+
+    @@keyframes drift {
+        0%
+
+    {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(40px, -30px) scale(1.08);
+    }
+
+    100% {
+        transform: translate(-20px, 20px) scale(0.95);
+    }
+
+    }
+
+    /* Floating leaf particles */
+    .leaves-container {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .leaf {
+        position: absolute;
+        opacity: 0;
+        animation: falling linear infinite;
+    }
+
+        .leaf svg {
+            fill: var(--fern);
+        }
+
+    @@keyframes falling {
+        0%
+
+    {
+        opacity: 0;
+        transform: translateY(-60px) rotate(0deg);
+    }
+
+    10% {
+        opacity: 0.6;
+    }
+
+    90% {
+        opacity: 0.3;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(110vh) rotate(360deg);
+    }
+
+    }
+
+    /* Thin horizontal rule accent */
+    .accent-line {
+        display: block;
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+        margin-bottom: 20px;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 780px;
+        padding: 0 40px;
+        margin-left: 8vw;
+    }
+
+    .hero-eyebrow {
+        font-family: 'DM Sans', sans-serif;
+        font-weight: 300;
+        font-size: 13px;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 20px;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(52px, 8vw, 110px);
+        font-weight: 900;
+        line-height: 0.95;
+        color: var(--cream);
+        margin-bottom: 30px;
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+    .hero-subtitle {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(18px, 2.5vw, 24px);
+        font-weight: 300;
+        line-height: 1.7;
+        color: var(--sage);
+        max-width: 520px;
+        margin-bottom: 48px;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.8s ease 0.65s forwards;
+    }
+
+    .hero-btns {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.8s ease 0.85s forwards;
+    }
+
+    .btn-primary-nat {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 16px 38px;
+        background: linear-gradient(135deg, var(--gold), var(--amber));
+        color: var(--dusk);
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 30px rgba(201,146,42,0.3);
+    }
+
+        .btn-primary-nat:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(201,146,42,0.45);
+        }
+
+    .btn-outline-nat {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 15px 38px;
+        background: transparent;
+        color: var(--cream);
+        border-radius: 50px;
+        border: 1.5px solid rgba(247,240,227,0.35);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-nat:hover {
+            background: rgba(247,240,227,0.08);
+            border-color: var(--cream);
+            transform: translateY(-3px);
+        }
+
+    @@keyframes fadeUp {
+        to
+
+    {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+        position: absolute;
+        bottom: 36px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        opacity: 0;
+        animation: fadeUp 1s ease 1.4s forwards;
+    }
+
+        .scroll-indicator span {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--sage);
+        }
+
+    .scroll-line {
+        width: 1px;
+        height: 50px;
+        background: linear-gradient(180deg, var(--gold), transparent);
+        animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @@keyframes scrollPulse {
+        0%, 100%
+
+    {
+        opacity: 1;
+        transform: scaleY(1);
+        transform-origin: top;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+
+    }
+
+    /* Stats strip */
+    .stats-strip {
+        background: var(--jungle);
+        border-top: 1px solid rgba(125,171,138,0.15);
+        border-bottom: 1px solid rgba(125,171,138,0.15);
+        padding: 40px 0;
+    }
+
+    .stats-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        padding: 0 40px;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 0 20px;
+        border-right: 1px solid rgba(125,171,138,0.2);
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    .stat-num {
+        font-family: 'Playfair Display', serif;
+        font-size: 46px;
+        font-weight: 700;
+        color: var(--amber);
+        line-height: 1;
+        display: block;
+    }
+
+    .stat-label {
+        font-size: 13px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--sage);
+        margin-top: 8px;
+    }
+
+    /* ── SECTION HEADING ─────────────────────────── */
+    .section-heading {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(36px, 5vw, 58px);
+        font-weight: 700;
+        color: var(--cream);
+        line-height: 1.1;
+    }
+
+        .section-heading em {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+    .section-sub {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 20px;
+        font-weight: 300;
+        color: var(--sage);
+        line-height: 1.7;
+    }
+
+    /* ── FEATURE CARDS ───────────────────────────── */
+    .features-section {
+        background: linear-gradient(180deg, var(--dusk) 0%, var(--jungle) 100%);
+        padding: 120px 40px;
+    }
+
+    .features-wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .features-header {
+        max-width: 580px;
+        margin-bottom: 70px;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+    }
+
+    .feat-card {
+        background: rgba(45,90,61,0.15);
+        border: 1px solid rgba(125,171,138,0.2);
+        border-radius: 20px;
+        padding: 44px 36px;
+        position: relative;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        cursor: pointer;
+        transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+        .feat-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .feat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--fern));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feat-card:hover {
+            transform: translateY(-8px) !important;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            border-color: rgba(201,146,42,0.4);
+        }
+
+            .feat-card:hover::before {
+                opacity: 1;
+            }
+
+    .feat-icon {
+        font-size: 40px;
+        margin-bottom: 22px;
+        display: block;
+        line-height: 1;
+    }
+
+    .feat-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--cream);
+        margin-bottom: 12px;
+    }
+
+    .feat-desc {
+        font-size: 15px;
+        color: var(--sage);
+        line-height: 1.7;
+        margin-bottom: 28px;
+    }
+
+    .feat-link {
+        font-size: 13px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--amber);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+    .feat-arrow {
+        transition: transform 0.3s ease;
+        display: inline-block;
+    }
+
+    .feat-card:hover .feat-arrow {
+        transform: translateX(6px);
+    }
+
+    /* ── HIGHLIGHTS STRIP ────────────────────────── */
+    .highlights-section {
+        background: var(--jungle);
+        padding: 120px 40px;
+    }
+
+    .highlights-wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+    }
+
+    .highlights-list {
+        list-style: none;
+        margin-top: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+        .highlights-list li {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            padding: 22px 26px;
+            background: rgba(13,34,24,0.5);
+            border-radius: 14px;
+            border: 1px solid rgba(125,171,138,0.15);
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+            .highlights-list li.visible {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+    .hi-icon {
+        font-size: 24px;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .hi-title {
+        font-family: 'DM Sans', sans-serif;
+        font-weight: 500;
+        color: var(--cream);
+        font-size: 15px;
+        margin-bottom: 4px;
+    }
+
+    .hi-desc {
+        font-size: 13px;
+        color: var(--sage);
+        line-height: 1.6;
+    }
+
+    /* Decorative panel right side */
+    .highlights-visual {
+        position: relative;
+        height: 520px;
+    }
+
+    .vis-panel {
+        position: absolute;
+        border-radius: 20px;
+        background: rgba(45,90,61,0.2);
+        border: 1px solid rgba(125,171,138,0.2);
+    }
+
+    .vis-panel-1 {
+        width: 75%;
+        height: 75%;
+        top: 0;
+        right: 0;
+        background: linear-gradient(135deg, rgba(45,90,61,0.4), rgba(13,34,24,0.6));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 100px;
+        animation: float1 6s ease-in-out infinite;
+    }
+
+    .vis-panel-2 {
+        width: 55%;
+        height: 40%;
+        bottom: 0;
+        left: 0;
+        background: linear-gradient(135deg, rgba(201,146,42,0.15), rgba(13,34,24,0.7));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    @@keyframes float1 {
+        0%, 100%
+
+    {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-16px);
+    }
+
+    }
+
+    .vis-badge {
+        background: linear-gradient(135deg, var(--gold), var(--amber));
+        color: var(--dusk);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        padding: 8px 16px;
+        border-radius: 50px;
+        position: absolute;
+        top: -14px;
+        right: 20px;
+    }
+
+    .vis-stat {
+        font-family: 'Playfair Display', serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--amber);
+        text-align: center;
+    }
+
+    .vis-stat-label {
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: var(--sage);
+        text-transform: uppercase;
+        text-align: center;
+        margin-top: 6px;
+    }
+
+    /* ── EXPERIENCE ROW ──────────────────────────── */
+    .experiences-section {
+        background: linear-gradient(180deg, var(--jungle), var(--dusk));
+        padding: 120px 40px;
+    }
+
+    .experiences-wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .exp-header {
+        text-align: center;
+        margin-bottom: 70px;
+    }
+
+    .exp-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .exp-card {
+        border-radius: 18px;
+        padding: 36px 24px;
+        text-align: center;
+        border: 1px solid rgba(125,171,138,0.2);
+        background: rgba(45,90,61,0.12);
+        transition: transform 0.4s ease, background 0.4s ease;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease, background 0.4s ease;
+    }
+
+        .exp-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .exp-card:hover {
+            background: rgba(45,90,61,0.3);
+            transform: translateY(-6px) !important;
+        }
+
+    .exp-emoji {
+        font-size: 44px;
+        margin-bottom: 16px;
+        display: block;
+    }
+
+    .exp-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--cream);
+        margin-bottom: 10px;
+    }
+
+    .exp-text {
+        font-size: 14px;
+        color: var(--sage);
+        line-height: 1.6;
+    }
+
+    /* ── CTA BANNER ──────────────────────────────── */
+    .cta-section {
+        background: linear-gradient(135deg, var(--moss), var(--jungle));
+        border-top: 1px solid rgba(125,171,138,0.2);
+        border-bottom: 1px solid rgba(125,171,138,0.2);
+        padding: 100px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .cta-section::before {
+            content: '🌿';
+            position: absolute;
+            font-size: 400px;
+            opacity: 0.04;
+            top: -80px;
+            left: -100px;
+            pointer-events: none;
+        }
+
+        .cta-section::after {
+            content: '🌴';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.04;
+            bottom: -60px;
+            right: -60px;
+            pointer-events: none;
+        }
+
+    .cta-wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 640px;
+        margin: 0 auto;
+    }
+
+    .cta-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(36px, 5vw, 56px);
+        font-weight: 700;
+        color: var(--cream);
+        margin-bottom: 20px;
+        line-height: 1.1;
+    }
+
+        .cta-title em {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+    .cta-sub {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 20px;
+        color: var(--sage);
+        margin-bottom: 40px;
+        line-height: 1.7;
+    }
+
+    /* Responsive */
+    @@media (max-width: 900px) {
+        .features-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .stats-inner {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .stat-item {
+            border-right: none;
+            border-bottom: 1px solid rgba(125,171,138,0.2);
+            padding-bottom: 20px;
+        }
+
+        .highlights-wrap {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .highlights-visual {
+            height: 280px;
+        }
+
+        .exp-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .hero-content {
+            padding: 0 24px;
+            margin-left: 4vw;
+        }
+    }
+
+    @@media (max-width: 540px) {
+        .exp-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .features-section, .highlights-section, .experiences-section, .cta-section {
+            padding: 80px 20px;
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+    }
+</style>
+
+<!-- ── HERO ──────────────────────────────────── -->
+<div class="hero" style="margin-left:-12px; margin-right:-12px;">
+    <div class="hero-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Floating leaves -->
+    <div class="leaves-container" id="leavesContainer"></div>
+
+    <div class="hero-content">
+        <span class="hero-eyebrow">✦ Discover the Pearl of Asia</span>
+        <span class="accent-line" style="opacity:0;animation:fadeUp 0.8s ease 0.3s forwards;"></span>
+        <h1 class="hero-title">Sri<br><em>Lanka</em></h1>
+        <p class="hero-subtitle">
+            Beaches kissed by the Indian Ocean, ancient temples draped in incense,
+            and wild national parks.
+        </p>
+        <div class="hero-btns">
+            <a href="/Attractions" class="btn-primary-nat">Explore Attractions</a>
+            <a href="/TripPlanner" class="btn-outline-nat">Plan a Trip</a>
+        </div>
+    </div>
+
+    <div class="scroll-indicator">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+    </div>
+</div>
+
+<!-- ── STATS ──────────────────────────────────── -->
+<div class="stats-strip">
+    <div class="stats-inner">
+        <div class="stat-item">
+            <span class="stat-num" data-target="200">0</span>
+            <div class="stat-label">Attractions</div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num" data-target="25">0</span>
+            <div class="stat-label">Districts Covered</div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num" data-target="3">0</span>
+            <div class="stat-label">Languages Supported</div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num" data-target="100">0</span>
+            <div class="stat-label">Curated Routes</div>
+        </div>
+    </div>
+</div>
+
+<!-- ── FEATURES ───────────────────────────────── -->
+<div class="features-section" style="margin-left:-12px; margin-right:-12px;">
+    <div class="features-wrap">
+        <div class="features-header">
+            <h2 class="section-heading">Everything you need for your <em>journey</em></h2>
+            
+        </div>
+
+        <div class="features-grid">
+            <a href="/Attractions" class="feat-card">
+                <span class="feat-icon">🗺️</span>
+                <div class="feat-title">Top Attractions</div>
+                <p class="feat-desc">Discover popular destinations and hidden gems across districts with interactive maps and directions.</p>
+                <span class="feat-link">Explore <span class="feat-arrow">→</span></span>
+            </a>
+
+            <a href="/Events" class="feat-card">
+                <span class="feat-icon">🥁</span>
+                <div class="feat-title">Cultural Events</div>
+                <p class="feat-desc">Immerse yourself in festivals, ceremonies and cultural experiences with dates, locations and navigation.</p>
+                <span class="feat-link">Discover <span class="feat-arrow">→</span></span>
+            </a>
+
+            <a href="/Recommendations" class="feat-card">
+                <span class="feat-icon">✨</span>
+                <div class="feat-title">AI Recommendations</div>
+                <p class="feat-desc">Smart personalized suggestions and optimized route planning based on your travel style and budget.</p>
+                <span class="feat-link">Get Inspired <span class="feat-arrow">→</span></span>
+            </a>
+
+            <a href="/Transport" class="feat-card">
+                <span class="feat-icon">🚂</span>
+                <div class="feat-title">Transport Info</div>
+                <p class="feat-desc">Navigate buses, trains and tuk-tuks with comprehensive route information across the island.</p>
+                <span class="feat-link">Get Moving <span class="feat-arrow">→</span></span>
+            </a>
+
+            <a href="/TripPlanner" class="feat-card">
+                <span class="feat-icon">📍</span>
+                <div class="feat-title">Trip Planner</div>
+                <p class="feat-desc">Build optimized multi-stop itineraries with manual reorder, route visualization and export options.</p>
+                <span class="feat-link">Start Planning <span class="feat-arrow">→</span></span>
+            </a>
+
+            <a href="/Recommendations" class="feat-card">
+                <span class="feat-icon">🌐</span>
+                <div class="feat-title">Multi-Language</div>
+                <p class="feat-desc">Full content in English, Sinhala, and Tamil so every traveller feels at home in the Island of Serendipity.</p>
+                <span class="feat-link">Switch Language <span class="feat-arrow">→</span></span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ── HIGHLIGHTS ─────────────────────────────── -->
+<div class="highlights-section" style="margin-left:-12px; margin-right:-12px;">
+    <div class="highlights-wrap">
+        <div>
+            <h2 class="section-heading">What makes this <em>platform</em> special</h2>
+            <ul class="highlights-list">
+                <li>
+                    <span class="hi-icon">🗺️</span>
+                    <div>
+                        <div class="hi-title">Interactive Maps & Directions</div>
+                        <div class="hi-desc">Every attraction and event shows real map locations with one-click navigation.</div>
+                    </div>
+                </li>
+                <li>
+                    <span class="hi-icon">🤖</span>
+                    <div>
+                        <div class="hi-title">AI Scoring & Smart Routes</div>
+                        <div class="hi-desc">Personalized recommendations powered by an intelligent scoring model tailored to your interests.</div>
+                    </div>
+                </li>
+                <li>
+                    <span class="hi-icon">🔀</span>
+                    <div>
+                        <div class="hi-title">Optimized + Reorderable Itineraries</div>
+                        <div class="hi-desc">Auto-optimized routes you can drag and reorder, then visualize on a live route map.</div>
+                    </div>
+                </li>
+                <li>
+                    <span class="hi-icon">🌐</span>
+                    <div>
+                        <div class="hi-title">EN / SI / TA Language Support</div>
+                        <div class="hi-desc">Fully translated content ensuring every visitor feels welcome in their native tongue.</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="highlights-visual">
+            <div class="vis-panel vis-panel-1">
+                🌴
+            </div>
+            <div class="vis-panel vis-panel-2" style="position:absolute; bottom:0; left:0; width:55%; height:42%; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                <span class="vis-badge">Live</span>
+                <div class="vis-stat">25+</div>
+                <div class="vis-stat-label">Districts</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── EXPERIENCES ────────────────────────────── -->
+<div class="experiences-section" style="margin-left:-12px; margin-right:-12px;">
+    <div class="experiences-wrap">
+        <div class="exp-header">
+            <h2 class="section-heading">Four worlds, one <em>island</em></h2>
+            <p class="section-sub" style="margin-top:16px;">Sri Lanka's landscapes are unlike anywhere else on Earth</p>
+        </div>
+
+        <div class="exp-grid">
+            <div class="exp-card">
+                <span class="exp-emoji">🏖️</span>
+                <div class="exp-name">Beaches</div>
+                <p class="exp-text">Golden shores stretching from Mirissa to Arugam Bay, perfect year-round.</p>
+            </div>
+            <div class="exp-card">
+                <span class="exp-emoji">🏛️</span>
+                <div class="exp-name">Heritage</div>
+                <p class="exp-text">Ancient kingdoms, rock fortresses and UNESCO World Heritage Sites.</p>
+            </div>
+            <div class="exp-card">
+                <span class="exp-emoji">🐘</span>
+                <div class="exp-name">Wildlife</div>
+                <p class="exp-text">Elephants, leopards, blue whales and exotic birds in pristine sanctuaries.</p>
+            </div>
+            <div class="exp-card">
+                <span class="exp-emoji">🍃</span>
+                <div class="exp-name">Hill Country</div>
+                <p class="exp-text">Rolling tea estates, misty mountains and the world's finest Ceylon tea.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── CTA ────────────────────────────────────── -->
+<div class="cta-section" style="margin-left:-12px; margin-right:-12px;">
+    <div class="cta-wrap">
+        <h2 class="cta-title">Ready to discover <em>paradise?</em></h2>
+        <p class="cta-sub">Let our AI craft your perfect Sri Lankan adventure — from beaches to ancient temples and everything in between.</p>
+        <div class="hero-btns" style="justify-content:center;">
+            <a href="/TripPlanner" class="btn-primary-nat">Start Planning Now</a>
+            <a href="/Attractions" class="btn-outline-nat">Browse Attractions</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ── Floating leaves ───────────────────────────
+    const leavesContainer = document.getElementById('leavesContainer');
+    const leafSVGs = [
+        `<svg width="20" height="28" viewBox="0 0 20 28"><path d="M10 1 C14 8 18 14 10 27 C2 14 6 8 10 1Z" opacity="0.7"/></svg>`,
+        `<svg width="14" height="22" viewBox="0 0 14 22"><ellipse cx="7" cy="11" rx="6" ry="10" opacity="0.5"/></svg>`,
+        `<svg width="24" height="18" viewBox="0 0 24 18"><path d="M1 9 Q12 1 23 9 Q12 17 1 9Z" opacity="0.6"/></svg>`
+    ];
+
+    for (let i = 0; i < 18; i++) {
+        const leaf = document.createElement('div');
+        leaf.className = 'leaf';
+        leaf.style.cssText = `
+            left: ${Math.random() * 100}%;
+            top: -60px;
+            animation-duration: ${8 + Math.random() * 12}s;
+            animation-delay: ${Math.random() * 14}s;
+            opacity: 0;
+        `;
+        leaf.innerHTML = leafSVGs[Math.floor(Math.random() * leafSVGs.length)];
+        leaf.querySelector('svg').style.fill = ['#4a7c5f','#2d5a3d','#7dab8a','#c9922a44'][Math.floor(Math.random()*4)];
+        leavesContainer.appendChild(leaf);
+    }
+
+    // ── Intersection Observer for reveal animations ─
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                const delay = entry.target.dataset.delay || 0;
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, delay);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    // Feat cards with stagger
+    document.querySelectorAll('.feat-card').forEach((el, i) => {
+        el.dataset.delay = i * 100;
+        observer.observe(el);
+    });
+
+    // Stat items
+    document.querySelectorAll('.stat-item').forEach((el, i) => {
+        el.dataset.delay = i * 120;
+        observer.observe(el);
+    });
+
+    // Highlights list items
+    document.querySelectorAll('.highlights-list li').forEach((el, i) => {
+        el.dataset.delay = i * 140;
+        observer.observe(el);
+    });
+
+    // Experience cards
+    document.querySelectorAll('.exp-card').forEach((el, i) => {
+        el.dataset.delay = i * 110;
+        observer.observe(el);
+    });
+
+    // ── Counter animation ────────────────────────
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                const target = parseInt(el.dataset.target);
+                const duration = 1800;
+                const start = performance.now();
+
+                function update(now) {
+                    const progress = Math.min((now - start) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    el.textContent = Math.floor(eased * target) + (progress < 1 ? '' : '+');
+                    if (progress < 1) requestAnimationFrame(update);
+                    else el.textContent = target + '+';
+                }
+                requestAnimationFrame(update);
+                counterObserver.unobserve(el);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat-num[data-target]').forEach(el => counterObserver.observe(el));
+</script>

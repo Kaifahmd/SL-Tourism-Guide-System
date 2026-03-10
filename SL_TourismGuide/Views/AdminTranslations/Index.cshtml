@@ -1,0 +1,378 @@
+﻿@model List<SL_TourismGuide.Models.Translation>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Manage Translations";
+}
+
+<style>
+    @@keyframes fadeUp {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+        animation: fadeUp 0.5s ease both;
+    }
+
+    .page-eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .page-title {
+        font-family: 'Playfair Display',serif;
+        font-size: clamp(24px,3.5vw,36px);
+        font-weight: 700;
+        color: var(--cream);
+        margin: 0;
+    }
+
+        .page-title em {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+    .add-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'DM Sans',sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 12px 28px;
+        background: linear-gradient(135deg,var(--gold),var(--amber));
+        color: var(--dusk);
+        border: none;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: transform 0.25s,box-shadow 0.25s;
+        box-shadow: 0 6px 20px rgba(201,146,42,0.3);
+        white-space: nowrap;
+    }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201,146,42,0.45);
+            color: var(--dusk);
+        }
+
+    .count-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(45,90,61,0.2);
+        border: 1px solid rgba(125,171,138,0.2);
+        border-radius: 50px;
+        padding: 6px 16px;
+        font-size: 13px;
+        color: var(--sage);
+        margin-bottom: 24px;
+        animation: fadeUp 0.5s ease 0.1s both;
+    }
+
+        .count-pill strong {
+            color: var(--amber);
+            font-family: 'Playfair Display',serif;
+            font-size: 16px;
+        }
+
+    .table-wrap {
+        background: rgba(45,90,61,0.08);
+        border: 1px solid rgba(125,171,138,0.15);
+        border-radius: 20px;
+        overflow: hidden;
+        animation: fadeUp 0.6s ease 0.15s both;
+    }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .admin-table thead tr {
+            background: linear-gradient(135deg,var(--moss),var(--jungle));
+            border-bottom: 1px solid rgba(125,171,138,0.2);
+        }
+
+        .admin-table thead th {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--amber);
+            padding: 16px 18px;
+            text-align: left;
+        }
+
+        .admin-table tbody tr {
+            border-bottom: 1px solid rgba(125,171,138,0.08);
+            transition: background 0.2s;
+        }
+
+            .admin-table tbody tr:last-child {
+                border-bottom: none;
+            }
+
+            .admin-table tbody tr:hover {
+                background: rgba(45,90,61,0.12);
+            }
+
+        .admin-table tbody td {
+            padding: 14px 18px;
+            font-size: 14px;
+            color: rgba(247,240,227,0.85);
+            vertical-align: middle;
+        }
+
+    .cell-name {
+        font-family: 'DM Sans',sans-serif;
+        font-weight: 500;
+        color: var(--cream);
+        font-size: 15px;
+    }
+
+    /* Entity type badge — colour coded */
+    .entity-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 4px 14px;
+        border-radius: 50px;
+        font-weight: 500;
+    }
+
+    .entity-attraction {
+        background: rgba(74,124,95,0.15);
+        border: 1px solid rgba(74,124,95,0.3);
+        color: #6ee7a0;
+    }
+
+    .entity-event {
+        background: rgba(201,146,42,0.12);
+        border: 1px solid rgba(201,146,42,0.3);
+        color: var(--amber);
+    }
+
+    .entity-transport {
+        background: rgba(59,130,246,0.12);
+        border: 1px solid rgba(59,130,246,0.25);
+        color: #7eb8f7;
+    }
+
+    .entity-other {
+        background: rgba(125,171,138,0.1);
+        border: 1px solid rgba(125,171,138,0.2);
+        color: var(--sage);
+    }
+
+    /* Language badge */
+    .lang-badge {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        background: rgba(139,92,246,0.1);
+        border: 1px solid rgba(139,92,246,0.25);
+        border-radius: 10px;
+        padding: 5px 12px;
+        line-height: 1;
+    }
+
+    .lang-code {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #c4b5fd;
+        font-weight: 600;
+    }
+
+    .lang-native {
+        font-size: 13px;
+        color: #ddd6fe;
+        margin-top: 3px;
+    }
+
+    .cell-title {
+        font-size: 14px;
+        color: var(--cream);
+        max-width: 200px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .entity-id {
+        font-size: 12px;
+        color: var(--sage);
+        font-family: 'DM Sans',monospace;
+    }
+
+    .actions-cell {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .btn-edit {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        letter-spacing: 1px;
+        padding: 7px 16px;
+        border-radius: 50px;
+        background: rgba(125,171,138,0.12);
+        border: 1px solid rgba(125,171,138,0.25);
+        color: var(--sage);
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+        .btn-edit:hover {
+            background: rgba(125,171,138,0.22);
+            color: var(--cream);
+        }
+
+    .btn-del {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        letter-spacing: 1px;
+        padding: 7px 16px;
+        border-radius: 50px;
+        background: rgba(239,68,68,0.1);
+        border: 1px solid rgba(239,68,68,0.22);
+        color: #fca5a5;
+        cursor: pointer;
+        font-family: 'DM Sans',sans-serif;
+        transition: all 0.2s;
+    }
+
+        .btn-del:hover {
+            background: rgba(239,68,68,0.2);
+            color: #fecaca;
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 70px 40px;
+        color: var(--sage);
+    }
+
+        .empty-state h3 {
+            font-family: 'Playfair Display',serif;
+            font-size: 22px;
+            color: var(--cream);
+            margin-bottom: 8px;
+        }
+</style>
+
+<div class="page-header">
+    <div>
+        <span class="page-eyebrow">✦ Content Management</span>
+        <h1 class="page-title">Manage <em>Translations</em></h1>
+    </div>
+    <a href="/AdminTranslations/Create" class="add-btn">＋ Add Translation</a>
+</div>
+
+<div class="count-pill">
+    <strong>@Model.Count</strong> translation@(Model.Count == 1 ? "" : "s") total
+</div>
+
+@if (!Model.Any())
+{
+    <div class="table-wrap">
+        <div class="empty-state">
+            <span style="font-size:52px;display:block;margin-bottom:16px;opacity:0.35;">🌐</span>
+            <h3>No translations yet</h3>
+            <p>Add your first translation to get started.</p>
+        </div>
+    </div>
+}
+else
+{
+    <div class="table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Entity Type</th>
+                    <th>Entity ID</th>
+                    <th>Language</th>
+                    <th>Title</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model)
+                {
+                    // Determine entity badge class
+                    var typeKey = (t.EntityType ?? "").ToLower();
+                    var badgeClass = typeKey.Contains("attract") ? "entity-attraction"
+                    : typeKey.Contains("event") ? "entity-event"
+                    : typeKey.Contains("transp") ? "entity-transport"
+                    : "entity-other";
+                    var typeIcon = typeKey.Contains("attract") ? "🗺️"
+                    : typeKey.Contains("event") ? "🥁"
+                    : typeKey.Contains("transp") ? "🚂"
+                    : "🌐";
+
+                    // Language native label
+                    var langNative = (t.Lang ?? "").ToLower() switch
+                    {
+                        "si" => "සිං",
+                        "ta" => "தமி",
+                        _ => "Eng"
+                    };
+
+                    <tr>
+                        <td>
+                            <span class="entity-badge @badgeClass">@typeIcon @t.EntityType</span>
+                        </td>
+                        <td><span class="entity-id">#@t.EntityId</span></td>
+                        <td>
+                            <div class="lang-badge">
+                                <span class="lang-code">@t.Lang?.ToUpper()</span>
+                                <span class="lang-native">@langNative</span>
+                            </div>
+                        </td>
+                        <td><span class="cell-title">@t.Title</span></td>
+                        <td>
+                            <div class="actions-cell">
+                                <a class="btn-edit" href="/AdminTranslations/Edit/@t.Id">✏️ Edit</a>
+                                <form method="post" action="/AdminTranslations/Delete/@t.Id" style="margin:0;">
+                                    @Html.AntiForgeryToken()
+                                    <button class="btn-del" onclick="return confirm('Delete this translation?')">🗑 Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

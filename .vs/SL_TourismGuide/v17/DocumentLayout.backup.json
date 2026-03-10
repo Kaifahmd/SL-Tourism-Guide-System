@@ -1,0 +1,1039 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\recommendations\\results.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\recommendations\\results.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\recommendations\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\recommendations\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\ml\\transportmlservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\ml\\transportmlservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\ml\\transportdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\ml\\transportdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\adminattractions\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\adminattractions\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\adminaccount\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\adminaccount\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\admintransport\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\admintransport\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\admintransport\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\admintransport\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\admintransport\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\admintransport\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\admintranslations\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\admintranslations\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\admintranslations\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\admintranslations\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\admintranslations\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\admintranslations\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\adminevents\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\adminevents\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\adminevents\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\adminevents\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\adminevents\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\adminevents\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\adminattractions\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\adminattractions\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\adminattractions\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\adminattractions\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\admindashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\admindashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\controllers\\admin\\adminaccountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\controllers\\admin\\adminaccountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\controllers\\admin\\admindashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\controllers\\admin\\admindashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\services\\transportseedservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\services\\transportseedservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\transport\\predictionresult.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\transport\\predictionresult.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\transport\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\transport\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\transport\\predict.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\transport\\predict.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\tripplanner\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\tripplanner\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\controllers\\transportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\controllers\\transportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\tripplanner\\route.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\tripplanner\\route.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\tripplanner\\reorder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\tripplanner\\reorder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\events\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\events\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\events\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\events\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\attractions\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\attractions\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\attractions\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\attractions\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\controllers\\recommendationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\controllers\\recommendationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\viewmodels\\recommendationinputvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\viewmodels\\recommendationinputvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\viewmodels\\recommendationresultvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\viewmodels\\recommendationresultvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\controllers\\admin\\adminattractionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\controllers\\admin\\adminattractionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\controllers\\attractionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\controllers\\attractionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\viewmodels\\attractionformvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\viewmodels\\attractionformvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\models\\attraction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\models\\attraction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\controllers\\tripplannercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\controllers\\tripplannercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\viewmodels\\transportlistitemvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\viewmodels\\transportlistitemvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\viewmodels\\eventlistitemvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\viewmodels\\eventlistitemvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\controllers\\eventscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\controllers\\eventscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\viewmodels\\attractionlistitemvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\viewmodels\\attractionlistitemvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\controllers\\languagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\controllers\\languagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\controllers\\admin\\admintranslationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\controllers\\admin\\admintranslationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\viewmodels\\translationformvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\viewmodels\\translationformvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\controllers\\admin\\admintransportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\controllers\\admin\\admintransportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\viewmodels\\transportformvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\viewmodels\\transportformvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\controllers\\admin\\admineventscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\controllers\\admin\\admineventscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\viewmodels\\eventformvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\viewmodels\\eventformvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\models\\translation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\models\\translation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\models\\transportroute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\models\\transportroute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|d:\\icbt top up\\final project\\sl_tourismguide\\sl_tourismguide\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DC616318-5F19-45C8-8E7E-3EDCAF906C35}|SL_TourismGuide\\SL_TourismGuide.csproj|solutionrelative:sl_tourismguide\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 149,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminTranslations\\Create.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\AdminTranslations\\Create.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminTranslations\\Create.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\AdminTranslations\\Create.cshtml",
+              "ViewState": "AgIAAAQBAAAAAAAAAAAAwCQBAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T09:37:46.533Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminTransport\\Edit.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\AdminTransport\\Edit.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminTransport\\Edit.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\AdminTransport\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T09:23:43.034Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\appsettings.json",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\appsettings.json",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\appsettings.json",
+              "RelativeToolTip": "SL_TourismGuide\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-23T11:37:16.587Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Results.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Recommendations\\Results.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\Recommendations\\Results.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Recommendations\\Results.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\Recommendations\\Results.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T12:09:29.587Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Recommendations\\Index.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\Recommendations\\Index.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Recommendations\\Index.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\Recommendations\\Index.cshtml",
+              "ViewState": "AgIAAE0CAAAAAAAAAAAAAEUAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T12:09:02.78Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminAttractions\\Create.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\AdminAttractions\\Create.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminAttractions\\Create.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\AdminAttractions\\Create.cshtml",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAAAE0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T09:04:55.262Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "TransportData.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ML\\TransportData.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\ML\\TransportData.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ML\\TransportData.cs",
+              "RelativeToolTip": "SL_TourismGuide\\ML\\TransportData.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAA5wCQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T07:00:49.181Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TransportMLService.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ML\\TransportMLService.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\ML\\TransportMLService.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ML\\TransportMLService.cs",
+              "RelativeToolTip": "SL_TourismGuide\\ML\\TransportMLService.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAuwD8AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T07:01:24.926Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAOADAAAAAAAAAAAAAOQDAABtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T10:00:23.63Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminAccount\\Login.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\AdminAccount\\Login.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminAccount\\Login.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\AdminAccount\\Login.cshtml",
+              "ViewState": "AgIAANoAAAAAAAAAAAAAAC0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T08:54:27.827Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminTranslations\\Index.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\AdminTranslations\\Index.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminTranslations\\Index.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\AdminTranslations\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T09:37:11.396Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminTransport\\Create.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\AdminTransport\\Create.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminTransport\\Create.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\AdminTransport\\Create.cshtml",
+              "ViewState": "AgIAAFMBAAAAAAAAAAAAAF8BAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T09:23:16.8Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminTranslations\\Edit.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\AdminTranslations\\Edit.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminTranslations\\Edit.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\AdminTranslations\\Edit.cshtml",
+              "ViewState": "AgIAAMkAAAAAAAAAAAAAwNMAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T09:38:27.817Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminTransport\\Index.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\AdminTransport\\Index.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminTransport\\Index.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\AdminTransport\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T09:22:49.527Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminEvents\\Index.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\AdminEvents\\Index.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminEvents\\Index.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\AdminEvents\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T09:14:22.94Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminEvents\\Edit.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\AdminEvents\\Edit.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminEvents\\Edit.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\AdminEvents\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T09:15:12.92Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminEvents\\Create.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\AdminEvents\\Create.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminEvents\\Create.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\AdminEvents\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T09:14:56.818Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminAttractions\\Edit.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\AdminAttractions\\Edit.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminAttractions\\Edit.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\AdminAttractions\\Edit.cshtml",
+              "ViewState": "AgIAAGIBAAAAAAAAAAAAAGgBAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T09:05:24.691Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminAttractions\\Index.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\AdminAttractions\\Index.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminAttractions\\Index.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\AdminAttractions\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T09:04:12.306Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminDashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\AdminDashboard\\Index.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\AdminDashboard\\Index.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\AdminDashboard\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T08:55:21.021Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "AdminAccountController.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\Admin\\AdminAccountController.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Controllers\\Admin\\AdminAccountController.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\Admin\\AdminAccountController.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Controllers\\Admin\\AdminAccountController.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAxwBwAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T08:53:09.681Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AgIAAJABAAAAAAAAAAAQwOMBAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T09:15:12.345Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "AdminDashboardController.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\Admin\\AdminDashboardController.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Controllers\\Admin\\AdminDashboardController.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\Admin\\AdminDashboardController.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Controllers\\Admin\\AdminDashboardController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T08:53:37.761Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Program.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Program.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Program.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Program.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAUwCQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-23T11:43:42.38Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "TransportSeedService.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Services\\TransportSeedService.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Services\\TransportSeedService.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Services\\TransportSeedService.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Services\\TransportSeedService.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAUwCcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T07:37:49.2Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "PredictionResult.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Transport\\PredictionResult.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\Transport\\PredictionResult.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Transport\\PredictionResult.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\Transport\\PredictionResult.cshtml",
+              "ViewState": "AgIAADoAAAAAAAAAAAAEwD0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T07:07:01.847Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Predict.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Transport\\Predict.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\Transport\\Predict.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Transport\\Predict.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\Transport\\Predict.cshtml",
+              "ViewState": "AgIAADwAAAAAAAAAAAAUwEcAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T07:06:19.451Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "TransportController.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\TransportController.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Controllers\\TransportController.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\TransportController.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Controllers\\TransportController.cs",
+              "ViewState": "AgIAAEYAAAAAAAAAAADwv1kAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T10:23:03.927Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\TripPlanner\\Index.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\TripPlanner\\Index.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\TripPlanner\\Index.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\TripPlanner\\Index.cshtml",
+              "ViewState": "AgIAAI0AAAAAAAAAAAAAAJ0AAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T10:31:58.918Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Transport\\Index.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\Transport\\Index.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Transport\\Index.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\Transport\\Index.cshtml",
+              "ViewState": "AgIAAIYCAAAAAAAAAAAUwJECAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T10:24:21.679Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Reorder.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\TripPlanner\\Reorder.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\TripPlanner\\Reorder.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\TripPlanner\\Reorder.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\TripPlanner\\Reorder.cshtml",
+              "ViewState": "AgIAADEAAAAAAAAAAAAUwD4AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T11:07:46.218Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Route.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\TripPlanner\\Route.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\TripPlanner\\Route.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\TripPlanner\\Route.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\TripPlanner\\Route.cshtml",
+              "ViewState": "AgIAANYBAAAAAAAAAAAUwNgBAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T10:32:48.38Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Events\\Details.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\Events\\Details.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Events\\Details.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\Events\\Details.cshtml",
+              "ViewState": "AgIAAFgAAAAAAAAAAAAUwF8AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T10:18:44.834Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Events\\Index.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\Events\\Index.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Events\\Index.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\Events\\Index.cshtml",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAUwEIAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T10:18:02.654Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Attractions\\Index.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\Attractions\\Index.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Attractions\\Index.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\Attractions\\Index.cshtml",
+              "ViewState": "AgIAAHMBAAAAAAAAAAAUwH4BAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T09:54:37.984Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAF0DAAAAAAAAAIBJwGUDAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T17:13:29.408Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\Home\\Privacy.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\Home\\Privacy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T17:35:06.309Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "ChatController.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\ChatController.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Controllers\\ChatController.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\ChatController.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Controllers\\ChatController.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAYwEYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T17:26:33.324Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAowCAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T17:13:10.391Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "RecommendationsController.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\RecommendationsController.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Controllers\\RecommendationsController.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\RecommendationsController.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Controllers\\RecommendationsController.cs",
+              "ViewState": "AgIAAFwAAAAAAAAAAAAUwGIAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T12:07:38.203Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Attractions\\Details.cshtml",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Views\\Attractions\\Details.cshtml",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Views\\Attractions\\Details.cshtml",
+              "RelativeToolTip": "SL_TourismGuide\\Views\\Attractions\\Details.cshtml",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAcwF4AAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-24T09:55:19.792Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "RecommendationInputVM.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\RecommendationInputVM.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\ViewModels\\RecommendationInputVM.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\RecommendationInputVM.cs",
+              "RelativeToolTip": "SL_TourismGuide\\ViewModels\\RecommendationInputVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T12:06:17.157Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "Attraction.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Models\\Attraction.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Models\\Attraction.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Models\\Attraction.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Models\\Attraction.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAswCIAAABeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T11:34:56.222Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "TripPlannerController.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\TripPlannerController.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Controllers\\TripPlannerController.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\TripPlannerController.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Controllers\\TripPlannerController.cs",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAgwIIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T10:29:44.272Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "RecommendationResultVM.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\RecommendationResultVM.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\ViewModels\\RecommendationResultVM.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\RecommendationResultVM.cs",
+              "RelativeToolTip": "SL_TourismGuide\\ViewModels\\RecommendationResultVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T12:06:57.947Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "AttractionFormVM.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\AttractionFormVM.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\ViewModels\\AttractionFormVM.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\AttractionFormVM.cs",
+              "RelativeToolTip": "SL_TourismGuide\\ViewModels\\AttractionFormVM.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAswCMAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T09:02:25.052Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "AttractionsController.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\AttractionsController.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Controllers\\AttractionsController.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\AttractionsController.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Controllers\\AttractionsController.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAYwDwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T09:53:31.677Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "AdminAttractionsController.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\Admin\\AdminAttractionsController.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Controllers\\Admin\\AdminAttractionsController.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\Admin\\AdminAttractionsController.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Controllers\\Admin\\AdminAttractionsController.cs",
+              "ViewState": "AgIAAKoAAAAAAAAAAAAqwLoAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T09:03:15.375Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "TransportListItemVM.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\TransportListItemVM.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\ViewModels\\TransportListItemVM.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\TransportListItemVM.cs",
+              "RelativeToolTip": "SL_TourismGuide\\ViewModels\\TransportListItemVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T10:23:34.913Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "EventListItemVM.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\EventListItemVM.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\ViewModels\\EventListItemVM.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\EventListItemVM.cs",
+              "RelativeToolTip": "SL_TourismGuide\\ViewModels\\EventListItemVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T10:17:03.86Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "EventsController.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\EventsController.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Controllers\\EventsController.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\EventsController.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Controllers\\EventsController.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAADwv0QAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T10:16:04.571Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "AttractionListItemVM.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\AttractionListItemVM.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\ViewModels\\AttractionListItemVM.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\AttractionListItemVM.cs",
+              "RelativeToolTip": "SL_TourismGuide\\ViewModels\\AttractionListItemVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T10:11:26.727Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "LanguageController.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\LanguageController.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Controllers\\LanguageController.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\LanguageController.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Controllers\\LanguageController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T09:59:43.355Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "AdminTranslationsController.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\Admin\\AdminTranslationsController.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Controllers\\Admin\\AdminTranslationsController.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\Admin\\AdminTranslationsController.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Controllers\\Admin\\AdminTranslationsController.cs",
+              "ViewState": "AgIAAMUAAAAAAAAAAAAgwM0AAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T09:36:16.973Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "TranslationFormVM.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\TranslationFormVM.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\ViewModels\\TranslationFormVM.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\TranslationFormVM.cs",
+              "RelativeToolTip": "SL_TourismGuide\\ViewModels\\TranslationFormVM.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAYwCAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T09:35:21.606Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "AdminTransportController.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\Admin\\AdminTransportController.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Controllers\\Admin\\AdminTransportController.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\Admin\\AdminTransportController.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Controllers\\Admin\\AdminTransportController.cs",
+              "ViewState": "AgIAAGcAAAAAAAAAAAAkwHsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T09:21:53.487Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "TransportFormVM.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\TransportFormVM.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\ViewModels\\TransportFormVM.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\TransportFormVM.cs",
+              "RelativeToolTip": "SL_TourismGuide\\ViewModels\\TransportFormVM.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAkwBcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T09:21:07.291Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "AdminEventsController.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\Admin\\AdminEventsController.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Controllers\\Admin\\AdminEventsController.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Controllers\\Admin\\AdminEventsController.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Controllers\\Admin\\AdminEventsController.cs",
+              "ViewState": "AgIAAJ0AAAAAAAAAAAAkwLEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T09:13:26.79Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "EventFormVM.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\EventFormVM.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\ViewModels\\EventFormVM.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\ViewModels\\EventFormVM.cs",
+              "RelativeToolTip": "SL_TourismGuide\\ViewModels\\EventFormVM.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAkwCIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T09:12:55.236Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "TransportRoute.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Models\\TransportRoute.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Models\\TransportRoute.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Models\\TransportRoute.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Models\\TransportRoute.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-23T11:41:33.814Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "Translation.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Models\\Translation.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Models\\Translation.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Models\\Translation.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Models\\Translation.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-23T11:42:08.21Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "SL_TourismGuide\\Data\\AppDbContext.cs",
+              "ToolTip": "D:\\ICBT TOP UP\\Final Project\\SL_TourismGuide\\SL_TourismGuide\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "SL_TourismGuide\\Data\\AppDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-23T11:42:54.457Z"
+            }
+          ]
+        },
+        {
+          "DockedHeight": 120,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
